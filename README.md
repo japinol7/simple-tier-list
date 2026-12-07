@@ -1,6 +1,6 @@
 ## Simple Tier List
 
-A fast, keyboard-driven desktop tier list manager written in Python using `pygame-ce` and `pygame-gui`.
+A simple tier list manager implemented in Python.
 
 * **Program:** Simple Tier List
 * **Version:** 0.0.1
@@ -26,7 +26,7 @@ A fast, keyboard-driven desktop tier list manager written in Python using `pygam
 
 ## Key Features
 
-* **SABCDE + X + Pool System:** Rank items across six standard tiers, stage unranked items in the bottom **Pool**, or hide items in layer **X** without deleting them.
+* **SABCDE + X + Pool System:** Rank items across six standard tiers, stage unranked items in the bottom **Pool**, or hide items in archive layer **X** without deleting them.
 * **Built-in Search & Filtering:** Search your pool, active tiers, or hidden archive by filename with instant filtering and one-click selection.
 * **Tier Isolation & Scrolling:** Right-click any tier header to isolate it on screen and scroll through large collections (84+ items per tier).
 * **Quick Image Inspection:** Right-click any item to zoom in, with shortcuts to dock the preview left, right, or floating at your cursor.
@@ -76,13 +76,13 @@ A fast, keyboard-driven desktop tier list manager written in Python using `pygam
   * **Proposed ranking system:**
     * **S:** Masterpiece, superior excellence.
     * **A:** Excellent.
-    * **B:** Notable, solid, good.
+    * **B:** Notable, solid, very good.
     * **C:** Average, good enough.
     * **D:** Below average.
     * **E:** Not good.
 * **Pool (Staging Area):**
   * Located at the bottom of the screen; holds unranked items waiting to be classified (stored as `"tier": ""` in save files).
-* **Hidden Tier Layer (`X`):**
+* **Hidden Archive Tier Layer (`X`):**
   * Excludes and hides items from the main board without permanently deleting them (stored as `"tier": "X"` in save files).
 
 ### Supported Image Formats
@@ -116,7 +116,7 @@ When importing images from `upload_images/`, the application scans top-level fil
 * **Left-click on image:** Select the image (if none is selected), or place the selected image at that position.
 * **Right-click on image:** Select and zoom the image (if none is selected), or toggle zoom on the currently selected image.
 * **Left-click on tier header:** Append the selected image to the end of that tier.
-* **Right-click on tier header:** Isolate this tier on the screen (other tiers and the pool will be hidden). When the isolated tier has more than 84 images, scroll through rows using `Page Up`, `Page Down`, `Home`, and `End`.
+* **Right-click on tier header:** Isolate this tier on the screen (other tiers and the pool will be hidden). When the isolated tier has more images that can fit the screen, you can scroll through rows using `Page Up`, `Page Down`, `Home`, and `End`.
 * **Left-click on pool:** Append the selected image to the end of the pool.
 
 > **Note:** Similar mouse actions apply to both tier contents and the pool.

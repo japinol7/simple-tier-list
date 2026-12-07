@@ -1,0 +1,13 @@
+{
+  "saved_app_data": {
+    "app_name": "Simple Tier List",
+    "app_tech_name": "tierlist",
+    "app_version": "0.0.1",
+    "continue_app": true
+  },
+  "user": {
+    "im_selected_name": "",
+    "sound_effects": false,
+    "is_music_paused": true
+  }
+}

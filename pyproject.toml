@@ -1,0 +1,10 @@
+[project]
+name = "simple-tier-list"
+version = "0.0.1"
+description = "Simple Tier List"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "pygame-ce>=2.5.8,<3",
+    "pygame-gui>=0.6.14",
+]

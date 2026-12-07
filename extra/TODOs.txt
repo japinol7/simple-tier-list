@@ -1,0 +1,25 @@
+## TODOs & Wishlist ##
+
+#### To Do
+* Improve Help Screen and documentation.
+* Add option in the Main Menu to reset (delete) the thumbnails
+  for the working tier list.
+* Add action to make only the pool visible, hiding all tiers.
+  * Allow to move image rows like when a tier is selected.
+* Add action to export all the tiers (S-E) with all their images as an image.
+  * Make optional to export the Pool. Or export the pool to another image.
+
+
+#### To Do or Not To Do
+* Maybe: Add a quick toggle to show/hide Tier X on the main canvas.
+  * For example, in place of the Pool.
+* Maybe: Add Custom Labels: Let users rename the display labels for tiers S-E.
+* Maybe: Add action to automatically quick save data files each N minutes.
+* Maybe: Add action to automatically save data files and images each N minutes.
+* Maybe: Add action to open selected image in browser.
+* Maybe: Add action to copy selected image file name to clipboard.
+  * Maybe: Add action to copy selected image full path to clipboard.
+* Maybe: Add action to remove and delete selected image, with confirmation.
+* Maybe: Add action to export data to excel, csv and JSON.
+
+....

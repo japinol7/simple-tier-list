@@ -12,7 +12,6 @@ from tierlist.persistence.exceptions import (
     LoadAppNoSavedAppDataException,
     LoadAppWrongVersionException,
     )
-from tierlist.version import version
 
 
 def validate_load_data_app_basic_metadata(app_data):
@@ -27,12 +26,6 @@ def validate_load_data_app_basic_metadata(app_data):
             "Wrong general app metadata. "
             f"Expected: {APP_TECH_NAME} "
             f"but received: {app_data['saved_app_data'].get('app_tech_name')}")
-
-    if app_data['saved_app_data'].get('app_version') != version.get_version():
-        raise LoadAppWrongVersionException(
-            "You cannot load a app from another version! "
-            f"Expected: {version.get_version()} "
-            f"but received: {app_data['saved_app_data'].get('app_version')}")
 
     if not app_data['saved_app_data'].get('continue_app'):
         raise LoadAppNoSavedAppDataException(PERSISTENCE_NO_SAVED_APP_DATA_MSG)

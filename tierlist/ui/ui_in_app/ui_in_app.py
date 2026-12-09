@@ -154,8 +154,12 @@ class UIInApp:
             self.items['load_images_ok_button'].show()
 
         def load_images_ok_action():
+            if self.app.selected_tier:
+                return
+
             create_confirmation_dialog_msg(
-                self, "Are you sure you want to load images from the upload_images directory?",
+                self, "Are you sure you want to load images "
+                      "from the upload_images directory?",
                 title="Load images from the upload_images dir",
                 action_short_text="Load",
                 items_key='load_images_confirm_dialog')
@@ -222,6 +226,9 @@ class UIInApp:
 
         def shuffle_pool_images_action():
             if not self.app.images_pool.content_images:
+                return
+
+            if self.app.selected_tier:
                 return
 
             self.app.is_debug and log.debug("Shuffling pool images...")

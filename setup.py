@@ -3,7 +3,7 @@ from setuptools import setup
 setup(
     name='tierlist',
     author='Joan A. Pinol  (japinol)',
-    version='0.0.1',
+    version='0.1.0',
     license='MIT',
     description="Simple Tier List",
     long_description="Simple Tier List",

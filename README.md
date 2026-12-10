@@ -3,7 +3,7 @@
 A simple tier list manager implemented in Python.
 
 * **Program:** Simple Tier List
-* **Version:** 0.0.1
+* **Version:** 0.1.0
 * **Author:** Joan A. Pinol
 * **Author Nickname:** japinol
 * **Author GitHub:** [japinol7](https://github.com/japinol7)

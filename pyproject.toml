@@ -1,6 +1,6 @@
 [project]
 name = "simple-tier-list"
-version = "0.0.1"
+version = "0.1.0"
 description = "Simple Tier List"
 readme = "README.md"
 requires-python = ">=3.15"

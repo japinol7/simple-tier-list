@@ -14,9 +14,16 @@ from tierlist.models.actors.actor_types import (
     ActorCategoryType,
     ActorType,
     )
-from tierlist.models.actors.actors import ActorItem, Actor
+from tierlist.models.actors.actors import (
+    ActorItem,
+    Actor,
+    )
+from tierlist.models.actors.actor_utils import (
+    calculate_content_images_position,
+    draw_content_head_name,
+    )
 from tierlist.models.stats import Stats
-from tierlist.tools.utils.utils import Size
+from tierlist.tools.utils.utils import Size, Point
 
 
 class ImagesPool(ActorItem):
@@ -33,6 +40,9 @@ class ImagesPool(ActorItem):
         self.stats = Stats()
         self.size = Size(SCREEN_WIDTH, IM_SIZE + 60)
         self.content_images = []
+        self.is_pool = True
+        self.text_pos = Point(IM_SIZE // 2 - 30, IM_SIZE // 2 - 10)
+        self.is_full_canvas = False
 
         if name is None:
             name = 'Pool'
@@ -46,9 +56,15 @@ class ImagesPool(ActorItem):
         self.rect.w, self.rect.h = self.size.w, self.size.h
 
     def calculate_content_images_position(self):
-        for i, sprite in enumerate(self.content_images):
-            sprite.rect.x = self.rect.x + (sprite.rect.w + 18) * i
-            sprite.rect.y = self.rect.y
+        calculate_content_images_position(self, self.app)
+
+    def draw_head(self):
+        self.app.screen.fill(
+            pg.Color(62, 62, 62), pg.Rect(0, 1200, IM_SIZE, IM_SIZE))
+        self.draw_name()
+
+    def draw_name(self):
+        draw_content_head_name(self)
 
     def shuffle_images_position(self):
         """Shuffles image positions using all the content images."""

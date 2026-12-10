@@ -78,6 +78,22 @@ class UIInApp:
         self.frame_im_filter_tiers_checkbox = False
         self.frame_im_filter_archive_checkbox = False
 
+    def set_items_active_state_based_on_im_content(self, is_active):
+        """Sets the active state of UI elements based on the image content mode."""
+        load_button = self.items['load_images_ok_button']
+        shuffle_button = self.items['shuffle_pool_images_button']
+
+        if is_active:
+            load_button.enable()
+            shuffle_button.enable()
+            return
+
+        load_button.disable()
+
+        if (self.app.selected_im_content
+                and not self.app.selected_im_content.is_pool):
+            shuffle_button.disable()
+
     def load_images_run_action(self):
         load_images_ui_action(self)
         self.hide_additional_app_items()
@@ -154,7 +170,7 @@ class UIInApp:
             self.items['load_images_ok_button'].show()
 
         def load_images_ok_action():
-            if self.app.selected_tier:
+            if self.app.selected_im_content:
                 return
 
             create_confirmation_dialog_msg(
@@ -228,7 +244,8 @@ class UIInApp:
             if not self.app.images_pool.content_images:
                 return
 
-            if self.app.selected_tier:
+            if self.app.selected_im_content \
+                    and not self.app.selected_im_content.is_pool:
                 return
 
             self.app.is_debug and log.debug("Shuffling pool images...")

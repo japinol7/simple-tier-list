@@ -51,6 +51,9 @@ class ScreenStartApp(ScreenBase):
                 elif event.key == pg.K_s and pg.key.get_mods() & pg.KMOD_LCTRL:
                     if not self.ui_main_menu.items['save_app_ok_button'].visible:
                         self.ui_main_menu.save_app_action_func()
+                elif event.key == pg.K_a and pg.key.get_mods() & pg.KMOD_LCTRL:
+                    if not self.ui_main_menu.items['reset_thumbnails_button'].visible:
+                        self.ui_main_menu.more_actions_action_func()
                 elif event.key == pg.K_KP_DIVIDE:
                     if self.app.is_debug and pg.key.get_mods() & pg.KMOD_LCTRL \
                             and pg.key.get_mods() & pg.KMOD_LALT:
@@ -67,8 +70,6 @@ class ScreenStartApp(ScreenBase):
             if self.app.is_debug and event.type == pg.KEYUP:
                 if event.key == pg.K_n and pg.key.get_mods() & pg.KMOD_LCTRL:
                     self.ui_main_menu.new_app_action_func()
-                elif event.key == pg.K_a and pg.key.get_mods() & pg.KMOD_LCTRL:
-                    self.ui_main_menu.show_credits_action_func()
 
             # Manage Main Menu UI events
             self.ui_main_menu.manager.process_events(event)
@@ -79,6 +80,9 @@ class ScreenStartApp(ScreenBase):
                 elif event.ui_element == self.ui_main_menu.items.get(
                         'delete_saved_app_confirm_dialog', 'no_key'):
                     self.ui_main_menu.delete_app_directory_action()
+                elif event.ui_element == self.ui_main_menu.items.get(
+                        'reset_thumbnails_confirm_dialog', 'no_key'):
+                    self.ui_main_menu.reset_thumbnails_action()
 
         if self.app.is_exit_app:
             self.app.is_start_screen = False

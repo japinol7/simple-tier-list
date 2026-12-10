@@ -21,6 +21,7 @@ from tierlist.persistence.persistence_utils import (
     )
 from tierlist.tools.utils.utils import (
     copy_file,
+    delete_directory,
     get_image_file_names_in_dir,
     )
 from tierlist.tools.logger.logger import log
@@ -101,11 +102,13 @@ def create_confirmation_dialog_msg(
 
 
 def load_images_ui_action(ui_manager):
+    if ui_manager.app.selected_im_content:
+        return
+
     log.info(f"Upload/copy images from dir:'{PERSISTENCE_UPLOAD_IM_PATH}' "
              f"to: '{PERSISTENCE_PATH_IMAGES}'")
 
-    file_names = get_image_file_names_in_dir(
-        PERSISTENCE_UPLOAD_IM_PATH)
+    file_names = get_image_file_names_in_dir(PERSISTENCE_UPLOAD_IM_PATH)
 
     for file_name in file_names:
         copy_file(
@@ -151,6 +154,11 @@ def quick_save_app_ui_action(ui_manager):
     persistence.persist_app_data(ui_manager.app)
 
     TextMsg.create_abs("Quick saving...", ui_manager.app)
+
+
+def reset_thumbnails_app_ui_action(ui_manager):
+    ui_manager.hide_additional_app_items()
+    delete_directory(os.path.join(PERSISTENCE_PATH_IMAGES, 'thumbnails'))
 
 
 def save_app_directory_ui_action(

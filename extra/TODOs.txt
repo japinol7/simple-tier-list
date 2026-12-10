@@ -22,4 +22,4 @@
 * Maybe: Add action to remove and delete selected image, with confirmation.
 * Maybe: Add action to export data to excel, csv and JSON.
 
-....
+.

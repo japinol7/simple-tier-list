@@ -13,7 +13,13 @@ from tierlist.models.actors.actor_types import (
     ActorCategoryType,
     ActorType,
     )
-from tierlist.models.actors.actors import ActorItem, Actor
+from tierlist.models.actors.actors import (
+    ActorItem,
+    Actor,
+    )
+from tierlist.models.actors.actor_utils import (
+    calculate_content_images_position,
+    )
 from tierlist.models.stats import Stats
 from tierlist.tools.utils.utils import Size
 
@@ -34,6 +40,7 @@ class ContentTier(ActorItem):
         self.size = Size(2420, IM_SIZE)
         self.content_images = []
         self.max_content_images_on_screen = 12
+        self.is_pool = False
         self.archive = False
 
         if name is None:
@@ -51,43 +58,7 @@ class ContentTier(ActorItem):
         self.rect.w, self.rect.h = self.size.w, self.size.h
 
     def calculate_content_images_position(self):
-        # Calculate positions for the 'selected tier' state
-        if self.app.selected_tier:
-            pos_x, pos_y = 192, 45
-
-            if self.app.sel_tier_page < 0:
-                self.app.sel_tier_page = 0
-
-            # Calculate pagination offset
-            if len(self.content_images) <= 84:
-                offset = 0
-            else:
-                max_page = len(self.content_images) // 12
-                if self.app.sel_tier_page > max_page:
-                    self.app.sel_tier_page = max_page
-                offset = self.app.sel_tier_page * 12
-
-            for i, sprite in enumerate(self.content_images):
-                if i < offset:
-                    sprite.rect.x = -500
-                    sprite.rect.y = -500
-                    continue
-
-                sprite.rect.x = pos_x
-                sprite.rect.y = pos_y
-                if (i + 1) % 12 == 0:
-                    pos_x = 192
-                    pos_y += 194
-                    continue
-
-                pos_x += sprite.rect.w + 18
-
-            return
-
-        # Calculate positions for normal state
-        for i, sprite in enumerate(self.content_images):
-            sprite.rect.x = self.rect.x + (sprite.rect.w + 18) * i
-            sprite.rect.y = self.rect.y
+        calculate_content_images_position(self, self.app)
 
     def append_content_image(self, content_image, calc_positions=True):
         self.content_images.append(content_image)

@@ -93,11 +93,11 @@ class App:
         self.screen_pause = None
         self.screen_help = None
         self.selected_image = None
-        self.selected_tier = None
-        self.sel_tier_page = 0
+        self.selected_im_content = None
+        self.sel_im_content_page = 0
         self.zoom_image = None
         self.images_pool = None
-        self.mouse_pos = (0, 0)
+        self.mouse_pos = 0, 0
         self.is_continue_app = False
         self.is_load_user_app = False
         self.can_user_leave_app = True
@@ -136,9 +136,12 @@ class App:
 
         # Set screen to the settings configuration
         App.size = Settings.screen_width, Settings.screen_height
-        App.full_screen_flags = pg.FULLSCREEN if is_no_display_scaled else pg.FULLSCREEN | pg.SCALED
-        App.normal_screen_flags = pg.SHOWN if is_no_display_scaled else pg.SHOWN | pg.SCALED
-        App.screen_flags = App.full_screen_flags if Settings.is_full_screen else App.normal_screen_flags
+        App.full_screen_flags = pg.FULLSCREEN \
+            if is_no_display_scaled else pg.FULLSCREEN | pg.SCALED
+        App.normal_screen_flags = pg.SHOWN \
+            if is_no_display_scaled else pg.SHOWN | pg.SCALED
+        App.screen_flags = App.full_screen_flags \
+            if Settings.is_full_screen else App.normal_screen_flags
         App.screen = pg.display.set_mode(App.size, App.screen_flags)
 
         # Load and render resources
@@ -173,6 +176,10 @@ class App:
         self.__class__.ui_manager.clean_app_data()
         Level.clean_data()
         self.__class__.ui_manager.clean_app_data()
+
+        # Activate GUI elements
+        self.screen_pause.ui_in_app\
+            .set_items_active_state_based_on_im_content(True)
 
     def restore_selected_image_last_tier_if_needed(self):
         self.is_selector_visible = True
@@ -310,18 +317,18 @@ class App:
                             self.zoom_image.fixed_position = None
                         elif self.zoom_image:
                             self.zoom_image.fixed_position = '>'
-                    elif event.key == pg.K_PAGEDOWN and self.selected_tier:
-                        self.sel_tier_page += 1
-                        self.selected_tier.content_tier.calculate_content_images_position()
-                    elif event.key == pg.K_PAGEUP and self.selected_tier:
-                        self.sel_tier_page -= 1
-                        self.selected_tier.content_tier.calculate_content_images_position()
-                    elif event.key == pg.K_HOME and self.selected_tier:
-                        self.sel_tier_page = 0
-                        self.selected_tier.content_tier.calculate_content_images_position()
-                    elif event.key == pg.K_END and self.selected_tier:
-                        self.sel_tier_page = 450  # Pages should never be this high
-                        self.selected_tier.content_tier.calculate_content_images_position()
+                    elif event.key == pg.K_PAGEDOWN and self.selected_im_content:
+                        self.sel_im_content_page += 1
+                        self.selected_im_content.calculate_content_images_position()
+                    elif event.key == pg.K_PAGEUP and self.selected_im_content:
+                        self.sel_im_content_page -= 1
+                        self.selected_im_content.calculate_content_images_position()
+                    elif event.key == pg.K_HOME and self.selected_im_content:
+                        self.sel_im_content_page = 0
+                        self.selected_im_content.calculate_content_images_position()
+                    elif event.key == pg.K_END and self.selected_im_content:
+                        self.sel_im_content_page = 450  # Pages should never be this high
+                        self.selected_im_content.calculate_content_images_position()
 
                 # MOUSEBUTTONDOWN
                 elif event.type == pg.MOUSEBUTTONDOWN:

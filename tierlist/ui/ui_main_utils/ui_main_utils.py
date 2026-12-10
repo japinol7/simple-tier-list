@@ -122,7 +122,7 @@ def load_images_ui_action(ui_manager):
     app = ui_manager.app
 
     file_names = set(file_names)
-    for im in app.level.frame_images:
+    for im in app.level.frame_images_all:
         if not im.name in file_names:
             continue
         im.reload_image()
@@ -132,11 +132,7 @@ def load_images_ui_action(ui_manager):
 
     app.images_pool.calculate_content_images_position()
 
-    if app.selected_tier:
-        app.selected_tier.content_tier \
-            .calculate_content_images_position()
-
-    for tier in app.level.content_tiers:
+    for tier in app.level.content_tiers_all:
         tier.calculate_content_images_position()
 
     TextMsg.create_abs(

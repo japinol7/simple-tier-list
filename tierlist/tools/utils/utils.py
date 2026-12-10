@@ -76,6 +76,9 @@ def copy_directory(src, dst, dirs_exist_ok=False):
 
 
 def delete_directory(src):
+    if not os.path.isdir(src):
+        return
+
     try:
         shutil.rmtree(src)
     except Exception as e:

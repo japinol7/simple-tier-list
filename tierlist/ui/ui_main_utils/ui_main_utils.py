@@ -114,8 +114,8 @@ def load_images_ui_action(ui_manager):
             )
 
         thumbnails_path = os.path.join(
-            PERSISTENCE_PATH_IMAGES, 'thumbnails', file_name
-            )
+            PERSISTENCE_PATH_IMAGES, 'thumbnails', file_name + '.jpg')
+
         if os.path.exists(thumbnails_path):
             os.remove(thumbnails_path)
 

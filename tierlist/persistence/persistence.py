@@ -94,6 +94,7 @@ def load_app_data(app):
 
     log_error_msg = "Error loading last saved Tier List data"
     try:
+        create_persistence_dirs_if_necessary()
         load_app_items_data(app)
         load_app_pc_data(app)
     except LoadAppWrongVersionException as e:

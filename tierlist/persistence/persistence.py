@@ -34,7 +34,7 @@ from tierlist.tools.logger.logger import log
 
 
 def persist_app_data(app):
-    log.info("Save working Tier List data")
+    app.is_log_debug and log.debug("Save working Tier List data")
     app.__class__.is_load_last_app_failed = False
 
     persist_app_can_continue_data()

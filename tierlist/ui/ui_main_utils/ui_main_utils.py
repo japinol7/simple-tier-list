@@ -155,6 +155,8 @@ def quick_save_app_ui_action(ui_manager):
 
     TextMsg.create_abs("Quick saving...", ui_manager.app)
 
+    ui_manager.app.quick_save_time = pg.time.get_ticks()
+
 
 def reset_thumbnails_app_ui_action(ui_manager):
     ui_manager.hide_additional_app_items()

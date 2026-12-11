@@ -226,7 +226,6 @@ class UIMainMenu:
             self.items['reset_thumbnails_button'].show()
 
         def show_credits_action():
-            log.debug("Show Credits")
             self.hide_additional_app_items()
             self._create_credits_dialog_msg()
 

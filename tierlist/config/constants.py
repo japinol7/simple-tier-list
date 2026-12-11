@@ -36,7 +36,12 @@ TIER_NUM_NAMES_MAP = {
     7: TIER_ARCHIVED_NAME,
     }
 
+# 1000 ticks == 1 sec
 MIN_TICKS_ALLOWED_TO_PAUSE_APP = 300
+
+# Auto quick save ticks since last quick save
+# 60000 * x means x minutes between quick saves
+TICKS_AUTO_QUICK_SAVE = 60000 * 3
 
 LOG_START_APP_MSG = f"Start app {APP_TECH_NAME} version: {version.get_version()}"
 LOG_END_APP_MSG = f"End app {APP_TECH_NAME}"

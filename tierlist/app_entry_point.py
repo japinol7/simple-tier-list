@@ -9,6 +9,7 @@ from tierlist.models.actors.user import User
 from tierlist.config.constants import (
     FONT_DEFAULT_NAME, FONT_FIXED_DEFAULT_NAME,
     MIN_TICKS_ALLOWED_TO_PAUSE_APP,
+    TICKS_AUTO_QUICK_SAVE,
     N_LEVELS,
     )
 from tierlist.help_info import DebugInfo, HelpInfo
@@ -20,6 +21,7 @@ from tierlist.config.settings import Settings, DEFAULT_MUSIC_VOLUME
 from tierlist import levels
 from tierlist.levels import Level
 from tierlist.models.actors.items.zoom_images import ZoomImage
+from tierlist.models.actors.text_msgs import TextMsg
 from tierlist.models.sprite_selectors import SelectorA
 from tierlist.handle_sprite_selector import (
     handle_sprite_selector,
@@ -58,6 +60,7 @@ class App:
         self.name = "Simple Tier List"
         self.name_short = "Simple Tier List"
         self.start_time = None
+        self.quick_save_time = None
         self.done = None
         self.user = None
         self.is_debug = is_debug
@@ -343,6 +346,15 @@ class App:
 
                 self.mouse_pos = pg.mouse.get_pos()
 
+            # Auto quick save
+            if self.can_user_leave_app \
+                    and self.current_time - self.quick_save_time \
+                    > TICKS_AUTO_QUICK_SAVE:
+                self.is_log_debug and log.debug("Auto Quick Save")
+                persistence.persist_app_data(self)
+                self.quick_save_time = pg.time.get_ticks()
+                TextMsg.create_abs("Auto quick saving...", self)
+
             # Update sprites
             self.level.update()
             self.clock_sprites.update()
@@ -368,6 +380,7 @@ class App:
         pg.display.set_caption(self.name_short)
         self.clock = pg.time.Clock()
         self.start_time = pg.time.get_ticks()
+        self.quick_save_time = self.start_time
 
         self.put_initial_actors_on_the_board()
 
@@ -383,6 +396,7 @@ class App:
 
         # Repeat setting app start time close to the app loop
         self.start_time = pg.time.get_ticks()
+        self.quick_save_time = self.start_time
 
         not self.done and log.info("Start app session")
         self._app_loop()

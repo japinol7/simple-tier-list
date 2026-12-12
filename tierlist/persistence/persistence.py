@@ -83,7 +83,7 @@ def load_app_data(app):
     def set_app_done():
         app.done = True
         app.__class__.is_load_last_app_failed = True
-        app.level.clean_data()
+        app.level.clean_data(app)
         if app.ui_manager:
             app.ui_manager.clean_app_data()
 

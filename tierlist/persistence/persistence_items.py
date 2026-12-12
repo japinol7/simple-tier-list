@@ -80,7 +80,6 @@ def _load_items_not_initial_data(app):
                 break
             im_count += 1
             kwargs_ = {
-                'num': im_count,
                 'name': item_data['name'],
                 }
             item = Actor.factory(

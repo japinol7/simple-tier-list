@@ -236,9 +236,9 @@ class Level:
         if os.path.isdir(directory_path):
             file_names = get_image_file_names_in_dir(directory_path)
 
-        im_count = len(app.level.frame_images)
+        im_count = len(app.level.frame_images_all)
         items = []
-        for i, file_name in enumerate(file_names, start=im_count + 1):
+        for file_name in file_names:
             if im_count >= FRAME_IMAGES_MAX:
                 log.warning(
                     f"Max limit of {FRAME_IMAGES_MAX} items exceeded. "
@@ -252,7 +252,7 @@ class Level:
                 f"Add new image that is not in the saved file: {file_name}")
 
             try:
-                item = FrameImage(0, -500, app, num=i, name=file_name)
+                item = FrameImage(0, -500, app, name=file_name)
             except Exception as e:
                 log.warning(
                     "Error while creating frame image from file: "
@@ -282,9 +282,17 @@ class Level:
             app.selected_image)
 
         app.selected_image = None
+        app.user.stats['im_selected_name'] = ''
         app.level.zoom_images.empty()
         app.is_selector_visible = True
 
     @staticmethod
-    def clean_data():
+    def unhide_image(frame_image, app):
+        app.level.frame_images_all.add([frame_image])
+        app.level.frame_images.add([frame_image])
+
+    @staticmethod
+    def clean_data(app):
         clean_data()
+        del app.level
+        del app.levels

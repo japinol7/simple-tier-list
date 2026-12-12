@@ -11,7 +11,6 @@ from tierlist.persistence import persistence
 from tierlist.persistence.persistence_settings import (
     PERSISTENCE_AUTO_SAVED_APP_NAME,
     PERSISTENCE_PATH_IMAGES,
-    PERSISTENCE_UPLOAD_IM_PATH,
     )
 from tierlist.persistence.persistence_utils import (
     get_persistence_can_continue_app,
@@ -19,11 +18,7 @@ from tierlist.persistence.persistence_utils import (
     get_persistence_path,
     copy_persistence_saved_app,
     )
-from tierlist.tools.utils.utils import (
-    copy_file,
-    delete_directory,
-    get_image_file_names_in_dir,
-    )
+from tierlist.tools.utils.utils import delete_directory
 from tierlist.tools.logger.logger import log
 
 
@@ -99,47 +94,6 @@ def create_confirmation_dialog_msg(
         blocking=True,
         visible=visible,
         )
-
-
-def load_images_ui_action(ui_manager):
-    if ui_manager.app.selected_im_content:
-        return
-
-    log.info(f"Upload/copy images from dir:'{PERSISTENCE_UPLOAD_IM_PATH}' "
-             f"to: '{PERSISTENCE_PATH_IMAGES}'")
-
-    file_names = get_image_file_names_in_dir(PERSISTENCE_UPLOAD_IM_PATH)
-
-    for file_name in file_names:
-        copy_file(
-            os.path.join(PERSISTENCE_UPLOAD_IM_PATH, file_name),
-            os.path.join(PERSISTENCE_PATH_IMAGES, file_name),
-            )
-
-        thumbnails_path = os.path.join(
-            PERSISTENCE_PATH_IMAGES, 'thumbnails', file_name + '.jpg')
-
-        if os.path.exists(thumbnails_path):
-            os.remove(thumbnails_path)
-
-    app = ui_manager.app
-
-    file_names = set(file_names)
-    for im in app.level.frame_images_all:
-        if not im.name in file_names:
-            continue
-        im.reload_image()
-
-    app.level.add_frame_images_from_directory(
-        app, PERSISTENCE_UPLOAD_IM_PATH)
-
-    app.images_pool.calculate_content_images_position()
-
-    for tier in app.level.content_tiers_all:
-        tier.calculate_content_images_position()
-
-    TextMsg.create_abs(
-        "Uploading/copying images from directory...", app)
 
 
 def save_app_ui_action(ui_manager):

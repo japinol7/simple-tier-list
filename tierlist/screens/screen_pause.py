@@ -105,6 +105,9 @@ class ScreenPause(ScreenBase):
                 if event.ui_element == self.ui_in_app.items.get(
                         'load_images_confirm_dialog', 'no_key'):
                     self.ui_in_app.load_images_run_action()
+                elif event.ui_element == self.ui_in_app.items.get(
+                        'delete_image_confirm_dialog', 'no_key'):
+                    self.ui_in_app.delete_selected_image_run_action()
 
             if self.done:
                 self.ui_in_app.hide_additional_app_items()
@@ -163,6 +166,13 @@ class ScreenPause(ScreenBase):
             libg_jp.full_screen_switch(self.app)
 
         super().start_up(current_time=self.app.current_time)
+
+        if self.app.selected_image:
+            self.ui_in_app.items['delete_selected_image_button'].enable()
+            self.ui_in_app.items['hide_selected_image_button'].enable()
+        else:
+            self.ui_in_app.items['delete_selected_image_button'].disable()
+            self.ui_in_app.items['hide_selected_image_button'].disable()
 
         self._app_loop()
 

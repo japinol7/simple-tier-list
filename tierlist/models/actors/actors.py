@@ -24,7 +24,6 @@ class Actor(pg.sprite.Sprite):
     type_id_count = Counter()
     # key: sprite_sheet_data_id, value: (image, frames)
     sprite_images = {}
-    actors = {}
 
     def __init__(self, x, y, app, name=None):
         super().__init__()
@@ -106,7 +105,6 @@ class Actor(pg.sprite.Sprite):
     @staticmethod
     def clean_data():
         Actor.type_id_count.clear()
-        Actor.actors.clear()
         Actor.sprite_images.clear()
 
     def get_sprite_images_key(self):
@@ -143,10 +141,6 @@ class Actor(pg.sprite.Sprite):
     @staticmethod
     def factory(actors_module, type_name, x, y, app, kwargs):
         return getattr(actors_module, type_name)(x, y, app, **kwargs)
-
-    @staticmethod
-    def get_actor(actor_id):
-        return Actor.actors[actor_id]
 
     @staticmethod
     def file_name_im_get(folder, file_name_key, mid_prefix, suffix_index):

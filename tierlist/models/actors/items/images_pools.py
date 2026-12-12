@@ -90,6 +90,11 @@ class ImagesPool(ActorItem):
         content_image.clean_previous_tier_position()
 
     def remove_content_image(self, content_image):
+        # Update previous tier position of the content image
+        content_image.previous_tier = self.app.images_pool
+        i = self.app.images_pool.content_images.index(content_image)
+        content_image.previous_pos_index = i
+
         self.content_images.remove(content_image)
         self.calculate_content_images_position()
         content_image.pool = None

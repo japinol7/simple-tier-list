@@ -31,7 +31,9 @@ from tierlist.persistence.persistence_settings import (
     PERSISTENCE_PATH_DEFAULT,
     PersistenceSettings,
     )
-from tierlist.persistence.persistence_utils import create_persistence_dirs_if_necessary
+from tierlist.persistence.persistence_utils import (
+    create_persistence_dirs_if_necessary,
+    )
 from tierlist.persistence import persistence
 from tierlist.ui.ui_manager.ui_manager import UIManager
 from tierlist.tools.logger.logger import log
@@ -177,7 +179,7 @@ class App:
 
     def clean_app_data(self):
         self.__class__.ui_manager.clean_app_data()
-        Level.clean_data()
+        Level.clean_data(self)
         self.__class__.ui_manager.clean_app_data()
 
         # Activate GUI elements
@@ -337,7 +339,10 @@ class App:
                 elif event.type == pg.MOUSEBUTTONDOWN:
                     if pg.mouse.get_pressed(num_buttons=3)[0]:
                         self.mouse_pos = pg.mouse.get_pos()
-                        handle_sprite_selector(self)
+                        if self.level.zoom_images:
+                            self.restore_selected_image_last_tier_if_needed()
+                        else:
+                            handle_sprite_selector(self)
                     elif pg.mouse.get_pressed(num_buttons=3)[2]:
                         self.mouse_pos = pg.mouse.get_pos()
                         if not self.selected_image:

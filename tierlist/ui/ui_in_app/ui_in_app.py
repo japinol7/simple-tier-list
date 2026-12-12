@@ -7,15 +7,19 @@ import pygame_gui as pgui
 from tierlist.config.constants import (
     ALLOWED_CHARS_ALPHANUM_SPACE,
     IM_NAME_IN_LIST_SUFFIX_LEN,
+    TIER_ARCHIVED_NAME,
     UI_Y_SPACE_BETWEEN_BUTTONS,
     UI_MAIN_THEME_FILE,
     )
 from tierlist.handle_sprite_selector import select_frame_image
 from tierlist.models.actors.text_msgs import TextMsg
+from tierlist.models.actors.actor_utils import (
+    load_images,
+    delete_selected_frame_image,
+    )
 from tierlist.ui.ui_main_utils.ui_main_utils import (
     clean_general_ui_items,
     create_confirmation_dialog_msg,
-    load_images_ui_action,
     save_app_ui_action,
     quick_save_app_ui_action,
     save_app_directory_ui_action,
@@ -59,6 +63,8 @@ class UIInApp:
             self.items['error_message_window'].hide()
         if self.items.get('load_images_confirm_dialog'):
             self.items['load_images_confirm_dialog'].hide()
+        if self.items.get('delete_image_confirm_dialog'):
+            self.items['delete_image_confirm_dialog'].hide()
 
         self.items['tier_selection_list'].hide()
         self.items['frame_image_selection_list'].hide()
@@ -71,8 +77,9 @@ class UIInApp:
         self.items['load_images_ok_button'].hide()
         self.items['save_app_ok_button'].hide()
         self.items['text_entry_line_filename'].hide()
-        self.items['shuffle_pool_images_button'].hide()
+        self.items['delete_selected_image_button'].hide()
         self.items['hide_selected_image_button'].hide()
+        self.items['shuffle_pool_images_button'].hide()
 
         self.frame_images_filter_text = ''
         self.frame_im_filter_tiers_checkbox = False
@@ -95,9 +102,16 @@ class UIInApp:
             shuffle_button.disable()
 
     def load_images_run_action(self):
-        load_images_ui_action(self)
-        self.hide_additional_app_items()
+        load_images(self.app)
 
+        self.hide_additional_app_items()
+        self.app.screen_pause.done = True
+
+    def delete_selected_image_run_action(self):
+        delete_selected_frame_image(self.app)
+
+        self.hide_additional_app_items()
+        TextMsg.create_abs("Deleting current selected image...", self.app)
         self.app.screen_pause.done = True
 
     def _add_items(self):
@@ -223,14 +237,33 @@ class UIInApp:
                 im_name = im_name[:-IM_NAME_IN_LIST_SUFFIX_LEN]
 
             self.app.restore_selected_image_last_tier_if_needed()
-            name = self.app.level.frame_image_names_lowercase[im_name]
-            select_frame_image(name, self.app)
+            frame_im = self.app.level.frame_image_names_lowercase[im_name]
+
+            if frame_im.tier and frame_im.tier.name == TIER_ARCHIVED_NAME:
+                self.app.level.unhide_image(frame_im, self.app)
+                select_frame_image(frame_im, self.app)
+                frame_im.clean_previous_tier_position()
+                continue_app_action()
+                return
+
+            select_frame_image(frame_im, self.app)
             continue_app_action()
 
         def more_actions_action():
             self.hide_additional_app_items()
-            self.items['shuffle_pool_images_button'].show()
+            self.items['delete_selected_image_button'].show()
             self.items['hide_selected_image_button'].show()
+            self.items['shuffle_pool_images_button'].show()
+
+        def delete_selected_image_action():
+            if not self.app.selected_image:
+                return
+
+            create_confirmation_dialog_msg(
+                self, "Are you sure you want to delete the selected image?",
+                title="Delete selected image",
+                action_short_text="Delete image",
+                items_key='delete_image_confirm_dialog')
 
         def hide_selected_image_action():
             if not self.app.selected_image:
@@ -403,15 +436,22 @@ class UIInApp:
             )
 
         # Components for: More Actions
+        self.items['delete_selected_image_button'] = pgui.elements.UIButton(
+            relative_rect=pg.Rect((200, 615), (368, 40)),
+            text="Delete selected image",
+            manager=self.manager,
+            command=delete_selected_image_action,
+            visible=False,
+            )
         self.items['hide_selected_image_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((200, 635), (368, 40)),
+            relative_rect=pg.Rect((200, 660), (368, 40)),
             text="Hide selected image",
             manager=self.manager,
             command=hide_selected_image_action,
             visible=False,
             )
         self.items['shuffle_pool_images_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((200, 680), (368, 40)),
+            relative_rect=pg.Rect((200, 705), (368, 40)),
             text="Shuffle pool images",
             manager=self.manager,
             command=shuffle_pool_images_action,

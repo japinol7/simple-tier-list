@@ -5,6 +5,7 @@ import os
 
 from tierlist.persistence.persistence_settings import (
     PERSISTENCE_PATH_IMAGES,
+    PERSISTENCE_PATH_THUMBNAILS,
     PERSISTENCE_UPLOAD_IM_PATH,
     )
 from tierlist.models.actors.actors import Actor
@@ -91,7 +92,7 @@ def load_images(app):
 
         # Delete thumbnail file
         thumbnails_path = os.path.join(
-            PERSISTENCE_PATH_IMAGES, 'thumbnails', file_name + '.jpg')
+            PERSISTENCE_PATH_THUMBNAILS, file_name + '.jpg')
         if os.path.exists(thumbnails_path):
             os.remove(thumbnails_path)
 
@@ -128,7 +129,7 @@ def delete_selected_frame_image(app):
 
     # Delete thumbnail file
     thumbnails_path = os.path.join(
-        PERSISTENCE_PATH_IMAGES, 'thumbnails', frame_im.name + '.jpg')
+        PERSISTENCE_PATH_THUMBNAILS, frame_im.name + '.jpg')
     if os.path.exists(thumbnails_path):
         os.remove(thumbnails_path)
 

@@ -11,7 +11,7 @@ from tierlist.config.constants import (
     IM_ZOOM_SIZE,
     )
 from tierlist.config.settings import Settings
-from tierlist.persistence.persistence_settings import PERSISTENCE_PATH_DEFAULT
+from tierlist.persistence.persistence_settings import PERSISTENCE_PATH_IMAGES
 from tierlist.models.actors.actor_types import (
     ActorCategoryType,
     ActorType,
@@ -72,8 +72,7 @@ class ZoomImage(ActorItem):
             Actor.sprite_images[self.sprite_images_key][0], self.size)
         orig_im.blit(self.image_blank)
 
-        file_path = os.path.join(
-            PERSISTENCE_PATH_DEFAULT, 'images', self.name)
+        file_path = os.path.join(PERSISTENCE_PATH_IMAGES, self.name)
 
         try:
             im = pg.image.load(file_path).convert()

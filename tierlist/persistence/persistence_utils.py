@@ -10,9 +10,18 @@ from tierlist.persistence.persistence_settings import (
     PERSISTENCE_BASE_PATH_DEFAULT,
     PERSISTENCE_AUTO_SAVED_APP_NAME,
     PERSISTENCE_PATH_DEFAULT,
+    PERSISTENCE_PATH_BACKUP,
     PERSISTENCE_PATH_IMAGES,
+    PERSISTENCE_PATH_THUMBNAILS,
+    PERSISTENCE_USER_FILE_PATH,
+    PERSISTENCE_ITEMS_FILE_PATH,
+    PERSISTENCE_C_CONTINUE_FILE_PATH,
+    PERSISTENCE_USER_FILE_BK_PATH,
+    PERSISTENCE_ITEMS_FILE_BK_PATH,
+    PERSISTENCE_C_CONTINUE_FILE_BK_PATH,
     PersistenceSettings,
     )
+from tierlist.tools.utils.utils import copy_file
 from tierlist.tools.logger.logger import log
 
 
@@ -78,9 +87,6 @@ def get_persistence_can_continue_app():
 
 
 def create_persistence_dirs_if_necessary():
-    dir_path_thumbnails = os.path.join(
-        PERSISTENCE_PATH_DEFAULT, 'images', 'thumbnails')
-
     if not os.path.isdir(PERSISTENCE_BASE_PATH_DEFAULT):
         os.mkdir(PERSISTENCE_BASE_PATH_DEFAULT)
 
@@ -90,8 +96,11 @@ def create_persistence_dirs_if_necessary():
     if not os.path.isdir(PERSISTENCE_PATH_IMAGES):
         os.mkdir(PERSISTENCE_PATH_IMAGES)
 
-    if not os.path.isdir(dir_path_thumbnails):
-        os.mkdir(dir_path_thumbnails)
+    if not os.path.isdir(PERSISTENCE_PATH_BACKUP):
+        os.mkdir(PERSISTENCE_PATH_BACKUP)
+
+    if not os.path.isdir(PERSISTENCE_PATH_THUMBNAILS):
+        os.mkdir(PERSISTENCE_PATH_THUMBNAILS)
 
 
 def copy_persistence_saved_app(path_src, path_dest):
@@ -100,3 +109,15 @@ def copy_persistence_saved_app(path_src, path_dest):
 
 def delete_persistence_saved_app(path):
     shutil.rmtree(path)
+
+
+def copy_backup_data_files():
+    copy_file(
+        PERSISTENCE_USER_FILE_PATH,
+        PERSISTENCE_USER_FILE_BK_PATH)
+    copy_file(
+        PERSISTENCE_ITEMS_FILE_PATH,
+        PERSISTENCE_ITEMS_FILE_BK_PATH)
+    copy_file(
+        PERSISTENCE_C_CONTINUE_FILE_PATH,
+        PERSISTENCE_C_CONTINUE_FILE_BK_PATH)

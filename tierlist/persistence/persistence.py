@@ -10,6 +10,9 @@ from tierlist.persistence.persistence_settings import (
     PersistenceSettings,
     PERSISTENCE_PATH_DEFAULT,
     PERSISTENCE_PATH_IMAGES,
+    PERSISTENCE_USER_FILE_PATH,
+    PERSISTENCE_ITEMS_FILE_PATH,
+    PERSISTENCE_C_CONTINUE_FILE_PATH,
     )
 from tierlist.persistence.exceptions import (
     LoadAppException,
@@ -27,15 +30,19 @@ from tierlist.persistence.persistence_items import (
 from tierlist.persistence.persistence_utils import (
     save_data_to_file,
     create_persistence_dirs_if_necessary,
+    copy_backup_data_files,
     )
 from tierlist.tools.utils.utils import delete_directory, copy_directory
 from tierlist.ui.ui_main_utils.ui_main_utils import create_error_dialog_msg
 from tierlist.tools.logger.logger import log
 
 
-def persist_app_data(app):
+def persist_app_data(app, create_backup=True):
     app.is_log_debug and log.debug("Save working Tier List data")
     app.__class__.is_load_last_app_failed = False
+
+    if create_backup:
+        copy_backup_data_files()
 
     persist_app_can_continue_data()
     persist_app_pc_data(app)
@@ -45,21 +52,16 @@ def persist_app_data(app):
 
 def clear_all_persisted_data():
     log.info("Clean last saved Tier List data")
-    if not os.path.isdir(PERSISTENCE_PATH_DEFAULT):
-        os.mkdir(PERSISTENCE_PATH_DEFAULT)
 
-    # Recreate images directory
-    if os.path.isdir(PERSISTENCE_PATH_IMAGES):
-        delete_directory(PERSISTENCE_PATH_IMAGES)
-        os.mkdir(PERSISTENCE_PATH_IMAGES)
+    # Recreate working tier list directory
+    if os.path.isdir(PERSISTENCE_PATH_DEFAULT):
+        delete_directory(PERSISTENCE_PATH_DEFAULT)
 
     create_persistence_dirs_if_necessary()
 
-    settings = PersistenceSettings.settings
-    _clear_persisted_data_file(settings['pc_file'], 'user')
-    _clear_persisted_data_file(settings['items_new_file'], 'app_levels')
-    _clear_persisted_data_file(
-        settings['can_continue_app_file'], 'can_continue_app')
+    _clear_persisted_data_file(PERSISTENCE_USER_FILE_PATH, 'user')
+    _clear_persisted_data_file(PERSISTENCE_ITEMS_FILE_PATH, 'app_levels')
+    _clear_persisted_data_file(PERSISTENCE_C_CONTINUE_FILE_PATH, 'can_continue_app')
 
 
 def _clear_persisted_data_file(file_name, key_to_add):
@@ -88,7 +90,7 @@ def load_app_data(app):
             app.ui_manager.clean_app_data()
 
     if not app.is_load_user_app:
-        log.info("Load last saved Tier List data")
+        log.info("Load current Tier List data")
     else:
         _copy_app_data_images_to_load(app)
 
@@ -132,8 +134,8 @@ def _copy_app_data_images_to_load(app):
         "Copy images from load path: %s", images_load_path)
 
     try:
-        if os.path.isdir(PERSISTENCE_PATH_IMAGES):
-            delete_directory(PERSISTENCE_PATH_IMAGES)
+        if os.path.isdir(PERSISTENCE_PATH_DEFAULT):
+            delete_directory(PERSISTENCE_PATH_DEFAULT)
 
         if os.path.isdir(images_load_path):
             copy_directory(images_load_path, PERSISTENCE_PATH_IMAGES)

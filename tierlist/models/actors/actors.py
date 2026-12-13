@@ -180,7 +180,6 @@ class ActorItem(Actor):
         for item in items:
             levels[app.level.id]['items'][item.id] = {
                 'type': item.type.name,
-                'type_name': item.__class__.__name__,
                 'name': item.name,
                 'tier': item.tier and item.tier.name or '',
                 }

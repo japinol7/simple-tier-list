@@ -10,7 +10,7 @@ from tierlist.models.actors.text_msgs import TextMsg
 from tierlist.persistence import persistence
 from tierlist.persistence.persistence_settings import (
     PERSISTENCE_AUTO_SAVED_APP_NAME,
-    PERSISTENCE_PATH_IMAGES,
+    PERSISTENCE_PATH_THUMBNAILS,
     )
 from tierlist.persistence.persistence_utils import (
     get_persistence_can_continue_app,
@@ -114,7 +114,7 @@ def quick_save_app_ui_action(ui_manager):
 
 def reset_thumbnails_app_ui_action(ui_manager):
     ui_manager.hide_additional_app_items()
-    delete_directory(os.path.join(PERSISTENCE_PATH_IMAGES, 'thumbnails'))
+    delete_directory(PERSISTENCE_PATH_THUMBNAILS)
 
 
 def save_app_directory_ui_action(

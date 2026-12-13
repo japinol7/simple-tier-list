@@ -22,6 +22,8 @@ This document outlines the planned development phases for **Simple Tier List**, 
 * [x] **Reset Thumbnails (Main Menu):** Add a Main Menu maintenance option to clear `save_data/save_data/images/thumbnails/` for the active working tier list so corrupted cached thumbnails regenerate cleanly on level load.
 * [x] **Periodic Auto Quick-Save:** Automatically write `items_not_initial.json` in the background every few minutes during active sessions to protect against unexpected crashes or power loss.
 * [x] **Delete Selected Image (with Confirmation):** Add an in-app action with a confirmation prompt to permanently delete a selected item, its image, and its cached thumbnail from the working project.
+* [x] **Quick Backup:** Add quick backup of main data files inside the directory `save_data/save_data/backup/` before performing a quick save.
+* [ ] **Restore Last Backup Data:** Add a menu action to restore last backup data for troubleshooting when something goes wrong while saving the tier state data. Proposed menu action: `Main Menu -> Actions, more actions -> Restore Last Backup Data`.
 
 ---
 
@@ -31,7 +33,7 @@ This document outlines the planned development phases for **Simple Tier List**, 
 
 * [ ] **Export Tier List to Image (`.png` / `.jpg`):** Render tiers `S`–`E` and their ranked items into a single shareable image, with an option to include or exclude the `Pool` (or export the `Pool` separately).
 * [ ] **Custom Tier Labels:** Allow users to rename display labels for tiers `S`–`E` per project while keeping internal save keys (`S`–`E`) unchanged.
-* [ ] **Layer `X` Quick Toggle:** Add a shortcut to quickly swap the `Pool` view with the hidden layer `X` on the main board for easy review.
+* [ ] **Layer `X` Quick Toggle:** Add a shortcut to quickly swap the `Pool` view with the hidden archive layer `X` on the main board for easy review. Consider to swap it with the `E tier` instead.
 
 ---
 
@@ -41,4 +43,4 @@ This document outlines the planned development phases for **Simple Tier List**, 
 
 * [ ] **Clipboard & External Viewer Actions:** Copy the selected item's filename (or full file path) to the clipboard, or open the original image in the default system viewer/browser.
 * [ ] **Lightweight Tabular Export:** Export tier rankings (`Tier`, `Filename`) to `.csv` (and optionally `.xlsx`) for external analysis.
-* [ ] **Multi-Step Undo / Redo:** Expand beyond single-item position reset (`r`) with a multistep action history (`Ctrl + Z` / `Ctrl + Y`).
+* [ ] **Multi-Step Undo / Redo:** Expand beyond single-item position reset (`r`) with a multistep action history (`u` / `U`, `Ctrl + Z` / `Ctrl + Y`).

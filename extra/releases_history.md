@@ -8,6 +8,8 @@
 * **Reset Thumbnails (Main Menu):** Add a Main Menu maintenance option to clear `save_data/save_data/images/thumbnails/` for the active working tier list so corrupted cached thumbnails regenerate cleanly on level load.
 * **Periodic Auto Quick-Save:** Automatically write `items_not_initial.json` in the background every few minutes during active sessions to protect against unexpected crashes or power loss.
 * **Delete Selected Image (with Confirmation):** Add an in-app action with a confirmation prompt to permanently delete a selected item, its image, and its cached thumbnail from the working project.
+* **Quick Backup:** Add quick backup of main data files inside the directory `save_data/save_data/backup/` before performing a quick save.
+* **Restore Last Backup Data:** Add a menu action to restore last backup data for troubleshooting when something goes wrong while saving the tier state data. Proposed menu action: `Main Menu -> Actions, more actions -> Restore Last Backup Data`.
 
 <br>
 

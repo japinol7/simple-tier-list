@@ -55,6 +55,7 @@ class App:
     stdout_log = False
     ui_manager = None
     new_app = False
+    is_load_last_app_failed = False
 
     def __init__(self, is_debug=None, is_full_screen=False,
                  no_log_datetime=None, stdout_log=None,
@@ -221,6 +222,9 @@ class App:
 
         if self.is_continue_app:
             persistence.load_app_data(self)
+        else:
+            create_persistence_dirs_if_necessary()
+
         if self.is_load_user_app:
             PersistenceSettings.init_settings(self.persistence_path)
 
@@ -228,6 +232,12 @@ class App:
             persistence.clear_all_persisted_data()
 
         create_persistence_dirs_if_necessary()
+
+        if App.is_load_last_app_failed:
+            return
+
+        # Quick save data
+        persistence.persist_app_data(self, create_backup=False)
 
         self.zoom_image = ZoomImage(
             0, -1000, self, num=1, name='zoom_image')
@@ -380,6 +390,7 @@ class App:
     def start(self):
         pg.mouse.set_visible(False)
         App.is_exit_app = False
+        App.is_load_last_app_failed = False
 
         App.current_app += 1
         pg.display.set_caption(self.name_short)

@@ -9,7 +9,7 @@ A simple tier list manager implemented in Python.
 * **Author GitHub:** [japinol7](https://github.com/japinol7)
 * **Dependencies:** `pygame-ce`, `pygame-gui`
 * **Python Version:** 3.15 or greater
-
+* Tested on Ubuntu 26.04 LTS
 ---
 
 ### Licenses
@@ -235,6 +235,7 @@ debugtraces         False
   * The application always operates out of `save_data/save_data/` during a session.
   * Triggering **Quick save** (`^q`) updates the tier state directly inside this directory.
   * When you **Load** (`^l`) an existing project or start a **New tier list** (`^n`), the contents of `save_data/save_data/` are deleted and replaced with the newly loaded or initialized project files.
+  * **Quick Backup** Triggering **Quick save** also copies the tier state old data files inside the directory `save_data/save_data/backup/`. These backup files can be restored in the usual directory `save_data/save_data/` using the menu action `Main Menu -> Actions, more actions -> Restore Last Backup Data` if something goes wrong while saving the tier state data.
   * **Important:** Always use **Save full to new dir** (`^s`) to export permanent backups into their own named folders inside `save_data/` (e.g., `save_data/jp_01_movies/`).
 
 ### Saved Project Layout

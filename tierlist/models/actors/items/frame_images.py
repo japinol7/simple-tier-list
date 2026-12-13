@@ -11,7 +11,10 @@ from tierlist.config.constants import (
     IM_SELECTED_NAME_SHORT_MAX_LEN,
     IM_SIZE,
     )
-from tierlist.persistence.persistence_settings import PERSISTENCE_PATH_IMAGES
+from tierlist.persistence.persistence_settings import (
+    PERSISTENCE_PATH_IMAGES,
+    PERSISTENCE_PATH_THUMBNAILS,
+    )
 from tierlist.models.actors.actor_types import (
     ActorCategoryType,
     ActorType,
@@ -68,7 +71,7 @@ class FrameImage(ActorItem):
         # the original file extension and to save thumbnails
         # always as jpg files.
         file_path_thumbnail = os.path.join(
-            PERSISTENCE_PATH_IMAGES, 'thumbnails', self.name + '.jpg')
+            PERSISTENCE_PATH_THUMBNAILS, self.name + '.jpg')
 
         # Use cached thumbnail if possible
         if os.path.exists(file_path_thumbnail):

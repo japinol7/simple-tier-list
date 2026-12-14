@@ -1,8 +1,6 @@
 """Module ui_main_utils."""
 __author__ = 'Joan A. Pinol  (japinol)'
 
-import os
-
 import pygame as pg
 import pygame_gui as pgui
 
@@ -17,6 +15,8 @@ from tierlist.persistence.persistence_utils import (
     get_persistence_directories,
     get_persistence_path,
     copy_persistence_saved_app,
+    are_there_backup_data_files,
+    restore_backup_data_files,
     )
 from tierlist.tools.utils.utils import delete_directory
 from tierlist.tools.logger.logger import log
@@ -112,9 +112,21 @@ def quick_save_app_ui_action(ui_manager):
     ui_manager.app.quick_save_time = pg.time.get_ticks()
 
 
-def reset_thumbnails_app_ui_action(ui_manager):
+def reset_thumbnails_ui_action(ui_manager):
     ui_manager.hide_additional_app_items()
     delete_directory(PERSISTENCE_PATH_THUMBNAILS)
+
+
+def restore_backup_ui_action(ui_manager):
+    ui_manager.hide_additional_app_items()
+
+    if not are_there_backup_data_files():
+        create_error_dialog_msg(
+            ui_manager,
+            "Error: No backup data found for the current tier list.")
+        return
+
+    restore_backup_data_files()
 
 
 def save_app_directory_ui_action(

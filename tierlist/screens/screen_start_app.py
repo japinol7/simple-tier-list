@@ -83,6 +83,9 @@ class ScreenStartApp(ScreenBase):
                 elif event.ui_element == self.ui_main_menu.items.get(
                         'reset_thumbnails_confirm_dialog', 'no_key'):
                     self.ui_main_menu.reset_thumbnails_action()
+                elif event.ui_element == self.ui_main_menu.items.get(
+                        'restore_backup_confirm_dialog', 'no_key'):
+                    self.ui_main_menu.restore_backup_action()
 
         if self.app.is_exit_app:
             self.app.is_start_screen = False

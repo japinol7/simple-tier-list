@@ -121,3 +121,24 @@ def copy_backup_data_files():
     copy_file(
         PERSISTENCE_C_CONTINUE_FILE_PATH,
         PERSISTENCE_C_CONTINUE_FILE_BK_PATH)
+
+
+def are_there_backup_data_files():
+    if os.path.isfile(PERSISTENCE_USER_FILE_BK_PATH) \
+            and os.path.isfile(PERSISTENCE_ITEMS_FILE_BK_PATH) \
+            and os.path.isfile(PERSISTENCE_C_CONTINUE_FILE_BK_PATH):
+        return True
+
+    return False
+
+
+def restore_backup_data_files():
+    copy_file(
+        PERSISTENCE_USER_FILE_BK_PATH,
+        PERSISTENCE_USER_FILE_PATH)
+    copy_file(
+        PERSISTENCE_ITEMS_FILE_BK_PATH,
+        PERSISTENCE_ITEMS_FILE_PATH)
+    copy_file(
+        PERSISTENCE_C_CONTINUE_FILE_BK_PATH,
+        PERSISTENCE_C_CONTINUE_FILE_PATH)

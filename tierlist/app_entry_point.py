@@ -193,6 +193,7 @@ class App:
             self.selected_image.previous_tier.insert_content_image(
                 self.selected_image.previous_pos_index, self.selected_image)
             self.selected_image = None
+            self.user.stats['im_selected_name'] = ''
             if self.level.zoom_images:
                 self.level.zoom_images.empty()
 

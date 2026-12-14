@@ -15,7 +15,8 @@ from tierlist.ui.ui_main_utils.ui_main_utils import (
     create_confirmation_dialog_msg,
     create_error_dialog_msg,
     CannotDeleteAutoSavedAppException,
-    reset_thumbnails_app_ui_action,
+    reset_thumbnails_ui_action,
+    restore_backup_ui_action,
     save_app_ui_action,
     save_app_directory_ui_action,
     )
@@ -65,21 +66,22 @@ class UIMainMenu:
         if self.items.get('credits_message_window'):
             self.items['credits_message_window'].kill()
 
-        self.items['credits_message_window'] = pgui.windows.ui_message_window.UIMessageWindow(
-            rect=pg.Rect((340, 324), (537, 440)),
-            manager=self.manager,
-            html_message=
-            "<p>Simple Tier List by @japinol.</p>"
-            "<p>(c) Joan A. Pinol 2024, 2026, 2027.</p>"
-            f"<p>Version: {version.get_version()}</p>\n"
-            f'''<p>Website: <a href="{APP_WEBSITE_URL}">{APP_WEBSITE_URL}</a> </p>\n'''
-            "This is a simple tier list management system "
-            "that I developed mainly for my personal needs.\n"
-            "<p>Have a wonderful day!\n"
-            ": )</p\n\n",
-            window_title="Credits",
-            visible=True,
-            )
+        self.items['credits_message_window'] = pgui.windows \
+            .ui_message_window.UIMessageWindow(
+                rect=pg.Rect((340, 324), (537, 440)),
+                manager=self.manager,
+                html_message=
+                "<p>Simple Tier List by @japinol.</p>"
+                "<p>(c) Joan A. Pinol 2024, 2026, 2027.</p>"
+                f"<p>Version: {version.get_version()}</p>\n"
+                f'''<p>Website: <a href="{APP_WEBSITE_URL}">{APP_WEBSITE_URL}</a> </p>\n'''
+                "This is a simple tier list management system "
+                "that I developed mainly for my personal needs.\n"
+                "<p>Have a wonderful day!\n"
+                ": )</p\n\n",
+                window_title="Credits",
+                visible=True,
+                )
 
     def hide_additional_app_items(self):
         self.items['load_app_selection_list'].hide()
@@ -87,6 +89,7 @@ class UIMainMenu:
         self.items['delete_app_button'].hide()
         self.items['save_app_ok_button'].hide()
         self.items['reset_thumbnails_button'].hide()
+        self.items['restore_backup_button'].hide()
         self.items['text_entry_line_filename'].hide()
 
         if self.items.get('new_app_confirm_dialog'):
@@ -101,7 +104,8 @@ class UIMainMenu:
             self.items['reset_thumbnails_confirm_dialog'].hide()
 
     def _show_load_app_selection_items(self):
-        self.items['load_app_selection_list'].set_item_list(get_persistence_directories())
+        self.items['load_app_selection_list'].set_item_list(
+            get_persistence_directories())
         self.items['load_app_selection_list'].show()
         self.items['load_app_ok_button'].show()
         self.items['delete_app_button'].show()
@@ -139,7 +143,10 @@ class UIMainMenu:
         self._show_load_app_selection_items()
 
     def reset_thumbnails_action(self):
-        reset_thumbnails_app_ui_action(self)
+        reset_thumbnails_ui_action(self)
+
+    def restore_backup_action(self):
+        restore_backup_ui_action(self)
 
     def _add_items(self):
         def new_app_action():
@@ -188,7 +195,8 @@ class UIMainMenu:
                 log.warning(f"ERROR: Cannot load saved Tier List data: {e}")
                 self.hide_additional_app_items()
                 create_error_dialog_msg(
-                    self, f"Error loading saved Tier List data with name: {dir_name or ''}")
+                    self,
+                    f"Error loading saved Tier List data with name: {dir_name or ''}")
 
         def delete_app_directory_confirmation():
             dir_name = self.items['load_app_selection_list'].get_single_selection()
@@ -215,6 +223,16 @@ class UIMainMenu:
                 action_short_text="Reset Thumbnails",
                 items_key='reset_thumbnails_confirm_dialog')
 
+        def restore_backup_confirmation():
+            self.hide_additional_app_items()
+            create_confirmation_dialog_msg(
+                self, "Restore last backup data.\nThis is a troubleshooting "
+                      "action for when something goes wrong while saving the tier "
+                      "state data.",
+                title="Restore Last Backup Data",
+                action_short_text="Restore Backup Data",
+                items_key='restore_backup_confirm_dialog')
+
         def save_app_action():
             save_app_ui_action(self)
 
@@ -224,6 +242,7 @@ class UIMainMenu:
         def more_actions_action():
             self.hide_additional_app_items()
             self.items['reset_thumbnails_button'].show()
+            self.items['restore_backup_button'].show()
 
         def show_credits_action():
             self.hide_additional_app_items()
@@ -297,12 +316,13 @@ class UIMainMenu:
             )
 
         # Components for: Load app data, also delete
-        self.items['load_app_selection_list'] = pgui.elements.ui_selection_list.UISelectionList(
-            relative_rect=pg.Rect((290, 395), (285, 300)),
-            manager=self.manager,
-            item_list=[],
-            visible=False,
-            )
+        self.items['load_app_selection_list'] = pgui.elements \
+            .ui_selection_list.UISelectionList(
+                relative_rect=pg.Rect((290, 395), (285, 300)),
+                manager=self.manager,
+                item_list=[],
+                visible=False,
+                )
         self.items['load_app_ok_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((578, 470), button_size),
             text="Load Selected",
@@ -337,8 +357,15 @@ class UIMainMenu:
             )
 
         # Components for: More Actions
+        self.items['restore_backup_button'] = pgui.elements.UIButton(
+            relative_rect=pg.Rect((300, 560), (368, 40)),
+            text="Restore Last Backup Data",
+            manager=self.manager,
+            command=restore_backup_confirmation,
+            visible=False,
+            )
         self.items['reset_thumbnails_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((300, 570), (368, 40)),
+            relative_rect=pg.Rect((300, 610), (368, 40)),
             text="Reset Thumbnails",
             manager=self.manager,
             command=reset_thumbnails_confirmation,

@@ -8,9 +8,9 @@
 * Add action to export all the tiers (S-E) with all their images as an image.
   * Make optional to export the Pool. Or export the pool to another image.
 * Maybe: Add keys to add selected image to the end or start of a tier.
-  * Keys for append: shift + a, b, c, d, e, x (archive), z (pool)
-  * Keys for insert at start: alt + a, b, c, d, e, x (archive), z (pool)
-  * Consider if x, X is a good idea.
+  * Keys for append: shift + s, a, b, c, d, e, z (pool)
+  * Keys for insert at start: alt + s, a, b, c, d, e, z (pool)
+  * Consider if x, X (archive) is a good idea.
   * Ctrl + X  -> swap E tier for X tier.
 * Maybe: Add a quick toggle to show/hide Tier X on the main canvas.
   * For example, in place of the Pool.

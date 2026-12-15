@@ -10,6 +10,7 @@
 * **Delete Selected Image (with Confirmation):** Add an in-app action with a confirmation prompt to permanently delete a selected item, its image, and its cached thumbnail from the working project.
 * **Quick Backup:** Add quick backup of main data files inside the directory `save_data/save_data/backup/` before performing a quick save.
 * **Restore Last Backup Data:** Add a menu action to restore last backup data for troubleshooting when something goes wrong while saving the tier state data. Proposed menu action: `Main Menu -> Actions, more actions -> Restore Last Backup Data`.
+* **Add keyboard shortcuts to toggle tier isolation:** Add keyboard shortcuts to toggle tier isolation: s, a, b, c, d, e, z (pool).
 
 <br>
 

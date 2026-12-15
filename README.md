@@ -127,7 +127,7 @@ When importing images from `upload_images/`, the application scans top-level fil
 | :--- | :--- |
 | `s`, `a`, `b` | Toggle the isolation mode of the respecting tier list |
 | `c`, `d`, `e` | Toggle the isolation mode of the respecting tier list |
-| `z` | Toggle the isolation mode of the pool. |
+| `z` | Toggle the isolation mode of the pool |
 | `r` | Reset the selected image to its previous position (if it was in a tier) |
 | `f` / `Ctrl + f` | Quick menu access (same as `^d` → *Find images* → *Filter*) |
 | `>` | Set the zoomed image position to the right side of the screen (default) |
@@ -279,4 +279,4 @@ To run **Simple Tier List**:
 4. Launch the application: <br />
    $ python -m tierlist
 
-..
+.

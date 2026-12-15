@@ -22,12 +22,15 @@ class ScreenStartApp(ScreenBase):
     def _draw(self):
         super()._draw()
 
-        self.app.screen.blit(Resource.images['screen_start'],
+        self.app.screen.blit(
+            Resource.images['screen_start'],
             (Settings.screen_width // 2 - Resource.images['screen_start'].get_width() // 2, 0))
         self.app.screen.blit(
             Resource.images['help_key'], (Settings.help_key_pos[0], Settings.help_key_pos[1]))
-        self.app.screen.blit( Resource.images['im_simple_tier_list_title'],
-            (Settings.screen_width // 2 - Resource.images['im_simple_tier_list_title'].get_width() // 3, 13))
+        self.app.screen.blit(
+            Resource.images['im_simple_tier_list_title'],
+            (Settings.screen_width // 2 - Resource.images['im_simple_tier_list_title'] \
+             .get_width() // 3, 13))
         self.app.screen.blit(Resource.images['logo_jp'], (1506, 7))
 
     def _events_handle(self, events):

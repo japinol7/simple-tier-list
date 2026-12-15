@@ -8,9 +8,8 @@ from tierlist.models.actors.user import User
 
 from tierlist.config.constants import (
     FONT_DEFAULT_NAME, FONT_FIXED_DEFAULT_NAME,
-    MIN_TICKS_ALLOWED_TO_PAUSE_APP,
+    MIN_TICKS_ALLOWED_TO_PAUSE,
     TICKS_AUTO_QUICK_SAVE,
-    N_LEVELS,
     )
 from tierlist.help_info import DebugInfo, HelpInfo
 from tierlist.tools.utils import utils_graphics as libg_jp
@@ -184,18 +183,28 @@ class App:
         self.__class__.ui_manager.clean_app_data()
 
         # Activate GUI elements
-        self.screen_pause.ui_in_app\
+        self.screen_pause.ui_in_app \
             .set_items_active_state_based_on_im_content(True)
 
     def restore_selected_image_last_tier_if_needed(self):
         self.is_selector_visible = True
-        if self.selected_image and self.selected_image.previous_tier:
-            self.selected_image.previous_tier.insert_content_image(
-                self.selected_image.previous_pos_index, self.selected_image)
-            self.selected_image = None
-            self.user.stats['im_selected_name'] = ''
-            if self.level.zoom_images:
-                self.level.zoom_images.empty()
+        selected_image = self.selected_image
+
+        if not (selected_image and selected_image.previous_tier):
+            return
+
+        if self.selected_im_content \
+                and self.selected_im_content != selected_image.previous_tier:
+            self.level.frame_images.remove(selected_image)
+
+        selected_image.previous_tier.insert_content_image(
+            selected_image.previous_pos_index, selected_image)
+
+        self.selected_image = None
+        self.user.stats['im_selected_name'] = ''
+
+        if self.level.zoom_images:
+            self.level.zoom_images.empty()
 
     def exit_app_session_actions(self):
         self.restore_selected_image_last_tier_if_needed()
@@ -291,6 +300,9 @@ class App:
             if self.update_state_counter > 14:
                 self.update_state_counter = 0
 
+            is_min_ticks_allowed_to_pause = (
+                    self.current_time - self.start_time > MIN_TICKS_ALLOWED_TO_PAUSE)
+
             for event in pg.event.get():
                 if event.type == pg.QUIT \
                         or (event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE):
@@ -300,26 +312,21 @@ class App:
                 # KEYDOWN
                 elif event.type == pg.KEYDOWN:
                     if event.key == pg.K_f:
-                        if self.can_user_leave_app \
-                                and self.current_time - self.start_time \
-                                > MIN_TICKS_ALLOWED_TO_PAUSE_APP:
+                        if self.can_user_leave_app and is_min_ticks_allowed_to_pause:
                             self.is_paused = True
                             self.pause_action = 'find'
                     elif event.key == pg.K_r:
                         self.restore_selected_image_last_tier_if_needed()
                     elif event.key == pg.K_d and pg.key.get_mods() & pg.KMOD_LCTRL:
-                        if self.can_user_leave_app and \
-                                self.current_time - self.start_time \
-                                > MIN_TICKS_ALLOWED_TO_PAUSE_APP:
+                        if self.can_user_leave_app and is_min_ticks_allowed_to_pause:
                             self.is_paused = True
                     elif event.key == pg.K_F1:
-                        if not self.is_exit_curr_app_confirm and self.can_user_leave_app:
+                        if not self.is_exit_curr_app_confirm \
+                                and self.can_user_leave_app:
                             self.is_help_screen = not self.is_help_screen
                     elif event.key in (pg.K_KP_ENTER, pg.K_RETURN):
                         if pg.key.get_mods() & pg.KMOD_LALT \
-                                and self.can_user_leave_app \
-                                and self.current_time - self.start_time \
-                                > MIN_TICKS_ALLOWED_TO_PAUSE_APP:
+                                and self.can_user_leave_app and is_min_ticks_allowed_to_pause:
                             self.is_full_screen_switch = True
                     elif event.key == pg.K_LESS:
                         if pg.key.get_mods() & pg.KMOD_LCTRL and self.zoom_image:
@@ -333,6 +340,20 @@ class App:
                             self.zoom_image.fixed_position = None
                         elif self.zoom_image:
                             self.zoom_image.fixed_position = '>'
+                    elif not pg.key.get_mods() & pg.KMOD_LCTRL and event.key == pg.K_z:
+                        if is_min_ticks_allowed_to_pause:
+                            if self.selected_im_content:
+                                self.level.reset_tiers_and_pool_in_screen()
+                            else:
+                                self.level.set_only_pool_in_screen()
+                    elif not pg.key.get_mods() & pg.KMOD_LCTRL and event.key in (
+                            pg.K_s, pg.K_a, pg.K_b, pg.K_c, pg.K_d, pg.K_e):
+                        if is_min_ticks_allowed_to_pause:
+                            if self.selected_im_content:
+                                self.level.reset_tiers_and_pool_in_screen()
+                            else:
+                                self.level.set_only_one_tier_in_screen(
+                                    self.level.pg_keyboard_to_tiers_map[event.key])
                     elif event.key == pg.K_PAGEDOWN and self.selected_im_content:
                         self.sel_im_content_page += 1
                         self.selected_im_content.calculate_content_images_position()
@@ -375,17 +396,9 @@ class App:
             self.level.update()
             self.clock_sprites.update()
 
-            # Start the next level if necessary
-            if self.level.completed and self.level_no < N_LEVELS - 1:
-                self.level_no += 1
-                self.level = self.levels[self.level_no]
-
             self.update_screen()
 
-            if self.is_paused:
-                self.clock.tick(Settings.fps_paused)
-            else:
-                self.clock.tick(Settings.fps)
+            self.clock.tick(Settings.fps)
             pg.display.flip()
 
     def start(self):

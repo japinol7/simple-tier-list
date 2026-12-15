@@ -37,7 +37,7 @@ TIER_NUM_NAMES_MAP = {
     }
 
 # 1000 ticks == 1 sec
-MIN_TICKS_ALLOWED_TO_PAUSE_APP = 300
+MIN_TICKS_ALLOWED_TO_PAUSE = 300
 
 # Auto quick save ticks since last quick save
 # 60000 * x means x minutes between quick saves

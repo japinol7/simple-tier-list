@@ -88,8 +88,8 @@ class UIMainMenu:
         self.items['load_app_ok_button'].hide()
         self.items['delete_app_button'].hide()
         self.items['save_app_ok_button'].hide()
-        self.items['reset_thumbnails_button'].hide()
         self.items['restore_backup_button'].hide()
+        self.items['reset_thumbnails_button'].hide()
         self.items['text_entry_line_filename'].hide()
 
         if self.items.get('new_app_confirm_dialog'):
@@ -142,11 +142,11 @@ class UIMainMenu:
 
         self._show_load_app_selection_items()
 
-    def reset_thumbnails_action(self):
-        reset_thumbnails_ui_action(self)
-
     def restore_backup_action(self):
         restore_backup_ui_action(self)
+
+    def reset_thumbnails_action(self):
+        reset_thumbnails_ui_action(self)
 
     def _add_items(self):
         def new_app_action():
@@ -214,15 +214,6 @@ class UIMainMenu:
                 action_short_text="Delete",
                 items_key='delete_saved_app_confirm_dialog')
 
-        def reset_thumbnails_confirmation():
-            self.hide_additional_app_items()
-            create_confirmation_dialog_msg(
-                self, "Reset and delete the thumbnails on the working tier list. "
-                      "They will be regenerated and saved when opening the tier list.",
-                title="Reset Thumbnails",
-                action_short_text="Reset Thumbnails",
-                items_key='reset_thumbnails_confirm_dialog')
-
         def restore_backup_confirmation():
             self.hide_additional_app_items()
             create_confirmation_dialog_msg(
@@ -233,6 +224,15 @@ class UIMainMenu:
                 action_short_text="Restore Backup Data",
                 items_key='restore_backup_confirm_dialog')
 
+        def reset_thumbnails_confirmation():
+            self.hide_additional_app_items()
+            create_confirmation_dialog_msg(
+                self, "Reset and delete the thumbnails on the working tier list. "
+                      "They will be regenerated and saved when opening the tier list.",
+                title="Reset Thumbnails",
+                action_short_text="Reset Thumbnails",
+                items_key='reset_thumbnails_confirm_dialog')
+
         def save_app_action():
             save_app_ui_action(self)
 
@@ -241,8 +241,8 @@ class UIMainMenu:
 
         def more_actions_action():
             self.hide_additional_app_items()
-            self.items['reset_thumbnails_button'].show()
             self.items['restore_backup_button'].show()
+            self.items['reset_thumbnails_button'].show()
 
         def show_credits_action():
             self.hide_additional_app_items()
@@ -318,11 +318,11 @@ class UIMainMenu:
         # Components for: Load app data, also delete
         self.items['load_app_selection_list'] = pgui.elements \
             .ui_selection_list.UISelectionList(
-                relative_rect=pg.Rect((290, 395), (285, 300)),
-                manager=self.manager,
-                item_list=[],
-                visible=False,
-                )
+            relative_rect=pg.Rect((290, 395), (285, 300)),
+            manager=self.manager,
+            item_list=[],
+            visible=False,
+            )
         self.items['load_app_ok_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((578, 470), button_size),
             text="Load Selected",

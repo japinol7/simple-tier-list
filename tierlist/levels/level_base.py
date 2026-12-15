@@ -21,6 +21,7 @@ from tierlist.models.actors.items import (
     )
 from tierlist.resources import Resource
 from tierlist.models.actors.actor_types import ActorType
+from tierlist.handle_sprite_selector import select_frame_image
 from tierlist.tools.logger.logger import log
 from tierlist.tools.utils.utils import get_image_file_names_in_dir
 
@@ -56,6 +57,7 @@ class Level:
         self.frame_image_names = {}
         self.frame_image_names_lowercase = {}
         self.tiers_names = {}
+        self.pg_keyboard_to_tiers_map = {}
 
         self._add_actors()
 
@@ -98,6 +100,13 @@ class Level:
 
         for sprite in self.tiers:
             self.tiers_names[sprite.name] = sprite
+
+        self.pg_keyboard_to_tiers_map[pg.K_s] = self.tiers_names['S']
+        self.pg_keyboard_to_tiers_map[pg.K_a] = self.tiers_names['A']
+        self.pg_keyboard_to_tiers_map[pg.K_b] = self.tiers_names['B']
+        self.pg_keyboard_to_tiers_map[pg.K_c] = self.tiers_names['C']
+        self.pg_keyboard_to_tiers_map[pg.K_d] = self.tiers_names['D']
+        self.pg_keyboard_to_tiers_map[pg.K_e] = self.tiers_names['E']
 
         self.content_tiers_all.add(self.content_tiers)
         self.all_sprites.add(self.content_tiers)
@@ -145,8 +154,9 @@ class Level:
         app.is_debug and log.debug(
             f"Set only one tier in the screen: {tier.name}")
 
-        self.set_no_tiers_in_group()
+        app.selected_im_content = tier.content_tier
 
+        self.set_no_tiers_in_group()
         self.tiers.add([tier])
         app.sel_im_content_page = 0
 
@@ -156,14 +166,19 @@ class Level:
 
         tier.content_tier.calculate_content_images_position()
 
+        if app.selected_image:
+            self.frame_images.add(app.selected_image)
+
         # Deactivate GUI elements
-        app.screen_pause.ui_in_app\
+        app.screen_pause.ui_in_app \
             .set_items_active_state_based_on_im_content(False)
 
     def set_only_pool_in_screen(self):
         app = self.app
         app.is_debug and log.debug("Set only the pool in the screen.")
         app.images_pool.is_full_canvas = True
+
+        app.selected_im_content = app.images_pool
 
         self.set_no_tiers_in_group()
         self.images_pools.add(self.images_pools_all)
@@ -175,8 +190,11 @@ class Level:
 
         app.images_pool.calculate_content_images_position()
 
+        if app.selected_image:
+            self.frame_images.add(app.selected_image)
+
         # Deactivate GUI elements
-        app.screen_pause.ui_in_app\
+        app.screen_pause.ui_in_app \
             .set_items_active_state_based_on_im_content(False)
 
     def reset_tiers_and_pool_in_screen(self):
@@ -194,13 +212,24 @@ class Level:
         app.sel_im_content_page = 0
         app.images_pool.is_full_canvas = False
 
+        selected_image = app.selected_image
+        is_zoom_image = len(self.zoom_images) > 0
+
+        if selected_image:
+            app.restore_selected_image_last_tier_if_needed()
+
         for content_tier in self.content_tiers_all:
             content_tier.calculate_content_images_position()
 
         app.images_pool.calculate_content_images_position()
 
+        if selected_image:
+            select_frame_image(selected_image, self.app)
+            if is_zoom_image:
+                app.level.zoom_images.add(app.zoom_image)
+
         # Activate GUI elements
-        app.screen_pause.ui_in_app\
+        app.screen_pause.ui_in_app \
             .set_items_active_state_based_on_im_content(True)
 
     def add_actors(self, actors):

@@ -44,7 +44,6 @@ def handle_sprite_selector(app, mouse_r_btn=False):
         app.level.reset_tiers_and_pool_in_screen()
         return
     elif sprite and mouse_r_btn:
-        app.selected_im_content = sprite.content_tier
         app.level.set_only_one_tier_in_screen(sprite)
         return
 
@@ -60,11 +59,9 @@ def handle_sprite_selector(app, mouse_r_btn=False):
         return
     # Handle when the user clicks on the pool with the mouse right button
     if sprite and mouse_r_btn and app.images_pool.is_full_canvas:
-        app.selected_im_content = None
         app.level.reset_tiers_and_pool_in_screen()
         return
     elif sprite and mouse_r_btn:
-        app.selected_im_content = app.images_pool
         app.level.set_only_pool_in_screen()
         return
 

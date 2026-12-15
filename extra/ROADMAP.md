@@ -24,6 +24,7 @@ This document outlines the planned development phases for **Simple Tier List**, 
 * [x] **Delete Selected Image (with Confirmation):** Add an in-app action with a confirmation prompt to permanently delete a selected item, its image, and its cached thumbnail from the working project.
 * [x] **Quick Backup:** Add quick backup of main data files inside the directory `save_data/save_data/backup/` before performing a quick save.
 * [x] **Restore Last Backup Data:** Add a menu action to restore last backup data for troubleshooting when something goes wrong while saving the tier state data. Proposed menu action: `Main Menu -> Actions, more actions -> Restore Last Backup Data`.
+* [x] **Add keyboard shortcuts to toggle tier isolation:** Add keyboard shortcuts to toggle tier isolation: a, b, c, d, e, z (pool).
 
 ---
 

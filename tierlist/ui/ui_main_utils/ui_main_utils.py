@@ -1,8 +1,6 @@
 """Module ui_main_utils."""
 __author__ = 'Joan A. Pinol  (japinol)'
 
-import os
-
 import pygame as pg
 import pygame_gui as pgui
 
@@ -10,19 +8,17 @@ from tierlist.models.actors.text_msgs import TextMsg
 from tierlist.persistence import persistence
 from tierlist.persistence.persistence_settings import (
     PERSISTENCE_AUTO_SAVED_APP_NAME,
-    PERSISTENCE_PATH_IMAGES,
-    PERSISTENCE_UPLOAD_IM_PATH,
+    PERSISTENCE_PATH_THUMBNAILS,
     )
 from tierlist.persistence.persistence_utils import (
     get_persistence_can_continue_app,
     get_persistence_directories,
     get_persistence_path,
     copy_persistence_saved_app,
+    are_there_backup_data_files,
+    restore_backup_data_files,
     )
-from tierlist.tools.utils.utils import (
-    copy_file,
-    get_image_file_names_in_dir,
-    )
+from tierlist.tools.utils.utils import delete_directory
 from tierlist.tools.logger.logger import log
 
 
@@ -100,45 +96,6 @@ def create_confirmation_dialog_msg(
         )
 
 
-def load_images_ui_action(ui_manager):
-    log.info(f"Upload/copy images from dir:'{PERSISTENCE_UPLOAD_IM_PATH}' "
-             f"to: '{PERSISTENCE_PATH_IMAGES}'")
-
-    file_names = get_image_file_names_in_dir(
-        PERSISTENCE_UPLOAD_IM_PATH)
-
-    for file_name in file_names:
-        copy_file(
-            os.path.join(PERSISTENCE_UPLOAD_IM_PATH, file_name),
-            os.path.join(PERSISTENCE_PATH_IMAGES, file_name),
-            )
-
-        thumbnails_path = os.path.join(
-            PERSISTENCE_PATH_IMAGES, 'thumbnails', file_name + '.jpg')
-
-        if os.path.exists(thumbnails_path):
-            os.remove(thumbnails_path)
-
-    app = ui_manager.app
-
-    file_names = set(file_names)
-    for im in app.level.frame_images_all:
-        if not im.name in file_names:
-            continue
-        im.reload_image()
-
-    app.level.add_frame_images_from_directory(
-        app, PERSISTENCE_UPLOAD_IM_PATH)
-
-    app.images_pool.calculate_content_images_position()
-
-    for tier in app.level.content_tiers_all:
-        tier.calculate_content_images_position()
-
-    TextMsg.create_abs(
-        "Uploading/copying images from directory...", app)
-
-
 def save_app_ui_action(ui_manager):
     ui_manager.hide_additional_app_items()
     ui_manager.items['save_app_ok_button'].show()
@@ -151,6 +108,25 @@ def quick_save_app_ui_action(ui_manager):
     persistence.persist_app_data(ui_manager.app)
 
     TextMsg.create_abs("Quick saving...", ui_manager.app)
+
+    ui_manager.app.quick_save_time = pg.time.get_ticks()
+
+
+def reset_thumbnails_ui_action(ui_manager):
+    ui_manager.hide_additional_app_items()
+    delete_directory(PERSISTENCE_PATH_THUMBNAILS)
+
+
+def restore_backup_ui_action(ui_manager):
+    ui_manager.hide_additional_app_items()
+
+    if not are_there_backup_data_files():
+        create_error_dialog_msg(
+            ui_manager,
+            "Error: No backup data found for the current tier list.")
+        return
+
+    restore_backup_data_files()
 
 
 def save_app_directory_ui_action(

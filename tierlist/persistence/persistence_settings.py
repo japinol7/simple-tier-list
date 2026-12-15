@@ -14,13 +14,31 @@ PERSISTENCE_AUTO_SAVED_APP_NAME = 'save_data'
 PERSISTENCE_BASE_PATH_DEFAULT = os.path.join('save_data')
 PERSISTENCE_PATH_DEFAULT = os.path.join(
     'save_data', PERSISTENCE_AUTO_SAVED_APP_NAME)
-PERSISTENCE_AUTO_SAVED_APP_IMAGES_NAME = 'images'
-PERSISTENCE_PATH_IMAGES = os.path.join(
-    PERSISTENCE_PATH_DEFAULT, PERSISTENCE_AUTO_SAVED_APP_IMAGES_NAME)
+PERSISTENCE_PATH_BACKUP = os.path.join(PERSISTENCE_PATH_DEFAULT, 'backup')
+PERSISTENCE_PATH_IMAGES = os.path.join(PERSISTENCE_PATH_DEFAULT, 'images')
+PERSISTENCE_PATH_THUMBNAILS = os.path.join(PERSISTENCE_PATH_IMAGES, 'thumbnails')
 PERSISTENCE_UPLOAD_IM_PATH = os.path.join('upload_images')
 
+PERSISTENCE_USER_FILENAME = 'user.json'
+PERSISTENCE_ITEMS_FILENAME = 'items_not_initial.json'
+PERSISTENCE_C_CONTINUE_FILENAME = 'can_continue_app.json'
+
+PERSISTENCE_USER_FILE_PATH = os.path.join(
+    PERSISTENCE_PATH_DEFAULT, PERSISTENCE_USER_FILENAME)
+PERSISTENCE_ITEMS_FILE_PATH = os.path.join(
+    PERSISTENCE_PATH_DEFAULT, PERSISTENCE_ITEMS_FILENAME)
+PERSISTENCE_C_CONTINUE_FILE_PATH = os.path.join(
+    PERSISTENCE_PATH_DEFAULT, PERSISTENCE_C_CONTINUE_FILENAME)
+
+PERSISTENCE_USER_FILE_BK_PATH = os.path.join(
+    PERSISTENCE_PATH_BACKUP, PERSISTENCE_USER_FILENAME)
+PERSISTENCE_ITEMS_FILE_BK_PATH = os.path.join(
+    PERSISTENCE_PATH_BACKUP, PERSISTENCE_ITEMS_FILENAME)
+PERSISTENCE_C_CONTINUE_FILE_BK_PATH = os.path.join(
+    PERSISTENCE_PATH_BACKUP, PERSISTENCE_C_CONTINUE_FILENAME)
+
 PERSISTENCE_NO_SAVED_APP_DATA_MSG = (
-    "No saved data to load. Maybe last app ended with a App Over or a Win?")
+    "No Tier List data to load or invalid format!")
 APP_DATA_HEADER = {
     'saved_app_data': {
         'app_name': APP_NAME_SHORT,
@@ -38,9 +56,9 @@ class PersistenceSettings:
     def init_settings(cls, persistence_path):
         log.debug(f"{persistence_path=}")
         cls.settings.update({
-            'pc_file': os.path.join(persistence_path, "user.json"),
-            'items_new_file': os.path.join(persistence_path, "items_not_initial.json"),
+            'pc_file': os.path.join(persistence_path, PERSISTENCE_USER_FILENAME),
+            'items_new_file': os.path.join(persistence_path, PERSISTENCE_ITEMS_FILENAME),
             'can_continue_app_file': os.path.join(
-                persistence_path, "can_continue_app.json"),
+                persistence_path, PERSISTENCE_C_CONTINUE_FILENAME),
             'images_load_directory': os.path.join(persistence_path, "images"),
             })

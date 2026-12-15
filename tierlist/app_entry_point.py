@@ -8,8 +8,8 @@ from tierlist.models.actors.user import User
 
 from tierlist.config.constants import (
     FONT_DEFAULT_NAME, FONT_FIXED_DEFAULT_NAME,
-    MIN_TICKS_ALLOWED_TO_PAUSE_APP,
-    N_LEVELS,
+    MIN_TICKS_ALLOWED_TO_PAUSE,
+    TICKS_AUTO_QUICK_SAVE,
     )
 from tierlist.help_info import DebugInfo, HelpInfo
 from tierlist.tools.utils import utils_graphics as libg_jp
@@ -20,6 +20,7 @@ from tierlist.config.settings import Settings, DEFAULT_MUSIC_VOLUME
 from tierlist import levels
 from tierlist.levels import Level
 from tierlist.models.actors.items.zoom_images import ZoomImage
+from tierlist.models.actors.text_msgs import TextMsg
 from tierlist.models.sprite_selectors import SelectorA
 from tierlist.handle_sprite_selector import (
     handle_sprite_selector,
@@ -29,7 +30,9 @@ from tierlist.persistence.persistence_settings import (
     PERSISTENCE_PATH_DEFAULT,
     PersistenceSettings,
     )
-from tierlist.persistence.persistence_utils import create_persistence_dirs_if_necessary
+from tierlist.persistence.persistence_utils import (
+    create_persistence_dirs_if_necessary,
+    )
 from tierlist.persistence import persistence
 from tierlist.ui.ui_manager.ui_manager import UIManager
 from tierlist.tools.logger.logger import log
@@ -51,6 +54,7 @@ class App:
     stdout_log = False
     ui_manager = None
     new_app = False
+    is_load_last_app_failed = False
 
     def __init__(self, is_debug=None, is_full_screen=False,
                  no_log_datetime=None, stdout_log=None,
@@ -58,6 +62,7 @@ class App:
         self.name = "Simple Tier List"
         self.name_short = "Simple Tier List"
         self.start_time = None
+        self.quick_save_time = None
         self.done = None
         self.user = None
         self.is_debug = is_debug
@@ -93,11 +98,11 @@ class App:
         self.screen_pause = None
         self.screen_help = None
         self.selected_image = None
-        self.selected_tier = None
-        self.sel_tier_page = 0
+        self.selected_im_content = None
+        self.sel_im_content_page = 0
         self.zoom_image = None
         self.images_pool = None
-        self.mouse_pos = (0, 0)
+        self.mouse_pos = 0, 0
         self.is_continue_app = False
         self.is_load_user_app = False
         self.can_user_leave_app = True
@@ -136,9 +141,12 @@ class App:
 
         # Set screen to the settings configuration
         App.size = Settings.screen_width, Settings.screen_height
-        App.full_screen_flags = pg.FULLSCREEN if is_no_display_scaled else pg.FULLSCREEN | pg.SCALED
-        App.normal_screen_flags = pg.SHOWN if is_no_display_scaled else pg.SHOWN | pg.SCALED
-        App.screen_flags = App.full_screen_flags if Settings.is_full_screen else App.normal_screen_flags
+        App.full_screen_flags = pg.FULLSCREEN \
+            if is_no_display_scaled else pg.FULLSCREEN | pg.SCALED
+        App.normal_screen_flags = pg.SHOWN \
+            if is_no_display_scaled else pg.SHOWN | pg.SCALED
+        App.screen_flags = App.full_screen_flags \
+            if Settings.is_full_screen else App.normal_screen_flags
         App.screen = pg.display.set_mode(App.size, App.screen_flags)
 
         # Load and render resources
@@ -171,17 +179,32 @@ class App:
 
     def clean_app_data(self):
         self.__class__.ui_manager.clean_app_data()
-        Level.clean_data()
+        Level.clean_data(self)
         self.__class__.ui_manager.clean_app_data()
+
+        # Activate GUI elements
+        self.screen_pause.ui_in_app \
+            .set_items_active_state_based_on_im_content(True)
 
     def restore_selected_image_last_tier_if_needed(self):
         self.is_selector_visible = True
-        if self.selected_image and self.selected_image.previous_tier:
-            self.selected_image.previous_tier.insert_content_image(
-                self.selected_image.previous_pos_index, self.selected_image)
-            self.selected_image = None
-            if self.level.zoom_images:
-                self.level.zoom_images.empty()
+        selected_image = self.selected_image
+
+        if not (selected_image and selected_image.previous_tier):
+            return
+
+        if self.selected_im_content \
+                and self.selected_im_content != selected_image.previous_tier:
+            self.level.frame_images.remove(selected_image)
+
+        selected_image.previous_tier.insert_content_image(
+            selected_image.previous_pos_index, selected_image)
+
+        self.selected_image = None
+        self.user.stats['im_selected_name'] = ''
+
+        if self.level.zoom_images:
+            self.level.zoom_images.empty()
 
     def exit_app_session_actions(self):
         self.restore_selected_image_last_tier_if_needed()
@@ -209,6 +232,9 @@ class App:
 
         if self.is_continue_app:
             persistence.load_app_data(self)
+        else:
+            create_persistence_dirs_if_necessary()
+
         if self.is_load_user_app:
             PersistenceSettings.init_settings(self.persistence_path)
 
@@ -216,6 +242,12 @@ class App:
             persistence.clear_all_persisted_data()
 
         create_persistence_dirs_if_necessary()
+
+        if App.is_load_last_app_failed:
+            return
+
+        # Quick save data
+        persistence.persist_app_data(self, create_backup=False)
 
         self.zoom_image = ZoomImage(
             0, -1000, self, num=1, name='zoom_image')
@@ -268,6 +300,9 @@ class App:
             if self.update_state_counter > 14:
                 self.update_state_counter = 0
 
+            is_min_ticks_allowed_to_pause = (
+                    self.current_time - self.start_time > MIN_TICKS_ALLOWED_TO_PAUSE)
+
             for event in pg.event.get():
                 if event.type == pg.QUIT \
                         or (event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE):
@@ -277,26 +312,21 @@ class App:
                 # KEYDOWN
                 elif event.type == pg.KEYDOWN:
                     if event.key == pg.K_f:
-                        if self.can_user_leave_app \
-                                and self.current_time - self.start_time \
-                                > MIN_TICKS_ALLOWED_TO_PAUSE_APP:
+                        if self.can_user_leave_app and is_min_ticks_allowed_to_pause:
                             self.is_paused = True
                             self.pause_action = 'find'
                     elif event.key == pg.K_r:
                         self.restore_selected_image_last_tier_if_needed()
                     elif event.key == pg.K_d and pg.key.get_mods() & pg.KMOD_LCTRL:
-                        if self.can_user_leave_app and \
-                                self.current_time - self.start_time \
-                                > MIN_TICKS_ALLOWED_TO_PAUSE_APP:
+                        if self.can_user_leave_app and is_min_ticks_allowed_to_pause:
                             self.is_paused = True
                     elif event.key == pg.K_F1:
-                        if not self.is_exit_curr_app_confirm and self.can_user_leave_app:
+                        if not self.is_exit_curr_app_confirm \
+                                and self.can_user_leave_app:
                             self.is_help_screen = not self.is_help_screen
                     elif event.key in (pg.K_KP_ENTER, pg.K_RETURN):
                         if pg.key.get_mods() & pg.KMOD_LALT \
-                                and self.can_user_leave_app \
-                                and self.current_time - self.start_time \
-                                > MIN_TICKS_ALLOWED_TO_PAUSE_APP:
+                                and self.can_user_leave_app and is_min_ticks_allowed_to_pause:
                             self.is_full_screen_switch = True
                     elif event.key == pg.K_LESS:
                         if pg.key.get_mods() & pg.KMOD_LCTRL and self.zoom_image:
@@ -310,24 +340,41 @@ class App:
                             self.zoom_image.fixed_position = None
                         elif self.zoom_image:
                             self.zoom_image.fixed_position = '>'
-                    elif event.key == pg.K_PAGEDOWN and self.selected_tier:
-                        self.sel_tier_page += 1
-                        self.selected_tier.content_tier.calculate_content_images_position()
-                    elif event.key == pg.K_PAGEUP and self.selected_tier:
-                        self.sel_tier_page -= 1
-                        self.selected_tier.content_tier.calculate_content_images_position()
-                    elif event.key == pg.K_HOME and self.selected_tier:
-                        self.sel_tier_page = 0
-                        self.selected_tier.content_tier.calculate_content_images_position()
-                    elif event.key == pg.K_END and self.selected_tier:
-                        self.sel_tier_page = 450  # Pages should never be this high
-                        self.selected_tier.content_tier.calculate_content_images_position()
+                    elif not pg.key.get_mods() & pg.KMOD_LCTRL and event.key == pg.K_z:
+                        if is_min_ticks_allowed_to_pause:
+                            if self.selected_im_content:
+                                self.level.reset_tiers_and_pool_in_screen()
+                            else:
+                                self.level.set_only_pool_in_screen()
+                    elif not pg.key.get_mods() & pg.KMOD_LCTRL and event.key in (
+                            pg.K_s, pg.K_a, pg.K_b, pg.K_c, pg.K_d, pg.K_e):
+                        if is_min_ticks_allowed_to_pause:
+                            if self.selected_im_content:
+                                self.level.reset_tiers_and_pool_in_screen()
+                            else:
+                                self.level.set_only_one_tier_in_screen(
+                                    self.level.pg_keyboard_to_tiers_map[event.key])
+                    elif event.key == pg.K_PAGEDOWN and self.selected_im_content:
+                        self.sel_im_content_page += 1
+                        self.selected_im_content.calculate_content_images_position()
+                    elif event.key == pg.K_PAGEUP and self.selected_im_content:
+                        self.sel_im_content_page -= 1
+                        self.selected_im_content.calculate_content_images_position()
+                    elif event.key == pg.K_HOME and self.selected_im_content:
+                        self.sel_im_content_page = 0
+                        self.selected_im_content.calculate_content_images_position()
+                    elif event.key == pg.K_END and self.selected_im_content:
+                        self.sel_im_content_page = 450  # Pages should never be this high
+                        self.selected_im_content.calculate_content_images_position()
 
                 # MOUSEBUTTONDOWN
                 elif event.type == pg.MOUSEBUTTONDOWN:
                     if pg.mouse.get_pressed(num_buttons=3)[0]:
                         self.mouse_pos = pg.mouse.get_pos()
-                        handle_sprite_selector(self)
+                        if self.level.zoom_images:
+                            self.restore_selected_image_last_tier_if_needed()
+                        else:
+                            handle_sprite_selector(self)
                     elif pg.mouse.get_pressed(num_buttons=3)[2]:
                         self.mouse_pos = pg.mouse.get_pos()
                         if not self.selected_image:
@@ -336,31 +383,34 @@ class App:
 
                 self.mouse_pos = pg.mouse.get_pos()
 
+            # Auto quick save
+            if self.can_user_leave_app \
+                    and self.current_time - self.quick_save_time \
+                    > TICKS_AUTO_QUICK_SAVE:
+                self.is_log_debug and log.debug("Auto Quick Save")
+                persistence.persist_app_data(self)
+                self.quick_save_time = pg.time.get_ticks()
+                TextMsg.create_abs("Auto quick saving...", self)
+
             # Update sprites
             self.level.update()
             self.clock_sprites.update()
 
-            # Start the next level if necessary
-            if self.level.completed and self.level_no < N_LEVELS - 1:
-                self.level_no += 1
-                self.level = self.levels[self.level_no]
-
             self.update_screen()
 
-            if self.is_paused:
-                self.clock.tick(Settings.fps_paused)
-            else:
-                self.clock.tick(Settings.fps)
+            self.clock.tick(Settings.fps)
             pg.display.flip()
 
     def start(self):
         pg.mouse.set_visible(False)
         App.is_exit_app = False
+        App.is_load_last_app_failed = False
 
         App.current_app += 1
         pg.display.set_caption(self.name_short)
         self.clock = pg.time.Clock()
         self.start_time = pg.time.get_ticks()
+        self.quick_save_time = self.start_time
 
         self.put_initial_actors_on_the_board()
 
@@ -376,6 +426,7 @@ class App:
 
         # Repeat setting app start time close to the app loop
         self.start_time = pg.time.get_ticks()
+        self.quick_save_time = self.start_time
 
         not self.done and log.info("Start app session")
         self._app_loop()

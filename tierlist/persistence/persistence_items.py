@@ -66,6 +66,7 @@ def _load_items_not_initial_data(app):
     if items_data.get('no_saved_app_data'):
         raise LoadAppNoSavedAppDataException(PERSISTENCE_NO_SAVED_APP_DATA_MSG)
 
+    # Load only Frame Images
     for level_id, level_data in items_data['app_levels'].items():
         level = app.levels[int(level_id) - 1]
         tiers = []
@@ -80,12 +81,11 @@ def _load_items_not_initial_data(app):
                 break
             im_count += 1
             kwargs_ = {
-                'num': im_count,
                 'name': item_data['name'],
                 }
             item = Actor.factory(
                 items_module,
-                item_data['type_name'],
+                'FrameImage',
                 x=0,
                 y=-500,
                 app=app,

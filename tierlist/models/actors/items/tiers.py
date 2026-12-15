@@ -13,11 +13,13 @@ from tierlist.models.actors.actor_types import (
     ActorCategoryType,
     ActorType,
     )
-from tierlist.models.actors.actors import ActorItem, Actor
+from tierlist.models.actors.actors import (
+    ActorItem,
+    Actor,
+    )
+from tierlist.models.actors.actor_utils import draw_content_head_name
 from tierlist.models.stats import Stats
-from tierlist.tools.utils.colors import Color
 from tierlist.tools.utils.utils import Size, Point
-from tierlist.tools.utils import utils_graphics as libg_jp
 
 
 class Tier(ActorItem):
@@ -36,7 +38,7 @@ class Tier(ActorItem):
         self.type = getattr(ActorType, f"TIER_{self.file_mid_prefix}")
         self.stats = Stats()
         self.size = Size(IM_SIZE, IM_SIZE)
-        self.text_pos = 0
+        self.text_pos = None
         self.archive = False
 
         if name is None:
@@ -57,12 +59,4 @@ class Tier(ActorItem):
         self.rect.w, self.rect.h = self.size.w, self.size.h
 
     def draw_name(self):
-        libg_jp.draw_text_rendered(
-            text=self.name,
-            x=self.rect.x + self.text_pos.x, y=self.rect.y + self.text_pos.y,
-            screen=self.app.screen, color=Color.BLACK)
-
-        libg_jp.draw_text_rendered(
-            text=self.name,
-            x=self.rect.x + self.text_pos.x + 1, y=self.rect.y + self.text_pos.y + 1,
-            screen=self.app.screen, color=Color.BLACK)
+        draw_content_head_name(self)

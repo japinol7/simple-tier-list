@@ -22,12 +22,15 @@ class ScreenStartApp(ScreenBase):
     def _draw(self):
         super()._draw()
 
-        self.app.screen.blit(Resource.images['screen_start'],
+        self.app.screen.blit(
+            Resource.images['screen_start'],
             (Settings.screen_width // 2 - Resource.images['screen_start'].get_width() // 2, 0))
         self.app.screen.blit(
             Resource.images['help_key'], (Settings.help_key_pos[0], Settings.help_key_pos[1]))
-        self.app.screen.blit( Resource.images['im_simple_tier_list_title'],
-            (Settings.screen_width // 2 - Resource.images['im_simple_tier_list_title'].get_width() // 3, 13))
+        self.app.screen.blit(
+            Resource.images['im_simple_tier_list_title'],
+            (Settings.screen_width // 2 - Resource.images['im_simple_tier_list_title'] \
+             .get_width() // 3, 13))
         self.app.screen.blit(Resource.images['logo_jp'], (1506, 7))
 
     def _events_handle(self, events):
@@ -51,6 +54,9 @@ class ScreenStartApp(ScreenBase):
                 elif event.key == pg.K_s and pg.key.get_mods() & pg.KMOD_LCTRL:
                     if not self.ui_main_menu.items['save_app_ok_button'].visible:
                         self.ui_main_menu.save_app_action_func()
+                elif event.key == pg.K_a and pg.key.get_mods() & pg.KMOD_LCTRL:
+                    if not self.ui_main_menu.items['reset_thumbnails_button'].visible:
+                        self.ui_main_menu.more_actions_action_func()
                 elif event.key == pg.K_KP_DIVIDE:
                     if self.app.is_debug and pg.key.get_mods() & pg.KMOD_LCTRL \
                             and pg.key.get_mods() & pg.KMOD_LALT:
@@ -67,8 +73,6 @@ class ScreenStartApp(ScreenBase):
             if self.app.is_debug and event.type == pg.KEYUP:
                 if event.key == pg.K_n and pg.key.get_mods() & pg.KMOD_LCTRL:
                     self.ui_main_menu.new_app_action_func()
-                elif event.key == pg.K_a and pg.key.get_mods() & pg.KMOD_LCTRL:
-                    self.ui_main_menu.show_credits_action_func()
 
             # Manage Main Menu UI events
             self.ui_main_menu.manager.process_events(event)
@@ -79,6 +83,12 @@ class ScreenStartApp(ScreenBase):
                 elif event.ui_element == self.ui_main_menu.items.get(
                         'delete_saved_app_confirm_dialog', 'no_key'):
                     self.ui_main_menu.delete_app_directory_action()
+                elif event.ui_element == self.ui_main_menu.items.get(
+                        'reset_thumbnails_confirm_dialog', 'no_key'):
+                    self.ui_main_menu.reset_thumbnails_action()
+                elif event.ui_element == self.ui_main_menu.items.get(
+                        'restore_backup_confirm_dialog', 'no_key'):
+                    self.ui_main_menu.restore_backup_action()
 
         if self.app.is_exit_app:
             self.app.is_start_screen = False

@@ -11,7 +11,10 @@ from tierlist.config.constants import (
     IM_SELECTED_NAME_SHORT_MAX_LEN,
     IM_SIZE,
     )
-from tierlist.persistence.persistence_settings import PERSISTENCE_PATH_IMAGES
+from tierlist.persistence.persistence_settings import (
+    PERSISTENCE_PATH_IMAGES,
+    PERSISTENCE_PATH_THUMBNAILS,
+    )
 from tierlist.models.actors.actor_types import (
     ActorCategoryType,
     ActorType,
@@ -24,14 +27,15 @@ from tierlist.tools.logger.logger import log
 
 class FrameImage(ActorItem):
     """Represents a frame image."""
+    next_num = 1
 
-    def __init__(self, x, y, app, num=0, name=None, owner=None):
+    def __init__(self, x, y, app, name=None, owner=None):
         self.file_folder = BM_FRAME_IMAGES_FOLDER
         self.file_name_key = 'im_frame_images'
         self.owner = owner or app.user
         self.images_sprite_no = 1
         self.category_type = ActorCategoryType.FRAME_IMAGE
-        self.num = num
+        self.num = FrameImage.next_num
         self.im_name_short = name[:IM_SELECTED_NAME_SHORT_MAX_LEN]
         self.im_name_short_lowercase = self.im_name_short.lower()
         self.file_mid_prefix = '01'
@@ -39,10 +43,12 @@ class FrameImage(ActorItem):
         self.transparency_alpha = True
         self.stats = Stats()
         self.size = Size(IM_SIZE, IM_SIZE)
-        self.previous_tier = None
+        self.previous_tier = None  # Previous tier or pool
         self.previous_pos_index = None
         self.tier = None
         self.pool = None
+
+        FrameImage.next_num += 1
 
         super().__init__(x, y, app, name=name)
 
@@ -65,7 +71,7 @@ class FrameImage(ActorItem):
         # the original file extension and to save thumbnails
         # always as jpg files.
         file_path_thumbnail = os.path.join(
-            PERSISTENCE_PATH_IMAGES, 'thumbnails', self.name + '.jpg')
+            PERSISTENCE_PATH_THUMBNAILS, self.name + '.jpg')
 
         # Use cached thumbnail if possible
         if os.path.exists(file_path_thumbnail):

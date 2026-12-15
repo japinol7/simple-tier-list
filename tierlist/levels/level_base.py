@@ -21,6 +21,7 @@ from tierlist.models.actors.items import (
     )
 from tierlist.resources import Resource
 from tierlist.models.actors.actor_types import ActorType
+from tierlist.handle_sprite_selector import select_frame_image
 from tierlist.tools.logger.logger import log
 from tierlist.tools.utils.utils import get_image_file_names_in_dir
 
@@ -56,6 +57,7 @@ class Level:
         self.frame_image_names = {}
         self.frame_image_names_lowercase = {}
         self.tiers_names = {}
+        self.pg_keyboard_to_tiers_map = {}
 
         self._add_actors()
 
@@ -99,6 +101,13 @@ class Level:
         for sprite in self.tiers:
             self.tiers_names[sprite.name] = sprite
 
+        self.pg_keyboard_to_tiers_map[pg.K_s] = self.tiers_names['S']
+        self.pg_keyboard_to_tiers_map[pg.K_a] = self.tiers_names['A']
+        self.pg_keyboard_to_tiers_map[pg.K_b] = self.tiers_names['B']
+        self.pg_keyboard_to_tiers_map[pg.K_c] = self.tiers_names['C']
+        self.pg_keyboard_to_tiers_map[pg.K_d] = self.tiers_names['D']
+        self.pg_keyboard_to_tiers_map[pg.K_e] = self.tiers_names['E']
+
         self.content_tiers_all.add(self.content_tiers)
         self.all_sprites.add(self.content_tiers)
 
@@ -116,9 +125,11 @@ class Level:
         screen = self.app.screen
         screen.blit(Resource.images['background'], (0, 0))
 
-        if self.app.selected_tier:
+        if self.app.selected_im_content:
             self.app.screen.fill(
                 pg.Color(29, 29, 29), pg.Rect(192, 45, 2420, 1400))
+            if self.app.selected_im_content.is_pool:
+                self.app.selected_im_content.draw_head()
 
         screen.blit(
             Resource.images['help_key'],
@@ -132,27 +143,63 @@ class Level:
         self.frame_images.draw(screen)
         self.zoom_images.draw(screen)
 
-    def set_only_one_tier_in_group(self, tier):
-        self.app.is_debug and log.debug(
-            f"Set only one tier in the screen: {tier.name}")
-
+    def set_no_tiers_in_group(self):
         self.tiers.empty()
-        self.tiers.add([tier])
-
-        self.app.sel_tier_page = 0
-
         self.content_tiers.empty()
         self.images_pools.empty()
-
         self.frame_images.empty()
+
+    def set_only_one_tier_in_screen(self, tier):
+        app = self.app
+        app.is_debug and log.debug(
+            f"Set only one tier in the screen: {tier.name}")
+
+        app.selected_im_content = tier.content_tier
+
+        self.set_no_tiers_in_group()
+        self.tiers.add([tier])
+        app.sel_im_content_page = 0
+
         for im in self.frame_images_all:
             if im.tier and im.tier.name == tier.name:
                 self.frame_images.add(im)
 
         tier.content_tier.calculate_content_images_position()
 
-    def reset_tiers_group(self):
-        self.app.is_debug and log.debug(
+        if app.selected_image:
+            self.frame_images.add(app.selected_image)
+
+        # Deactivate GUI elements
+        app.screen_pause.ui_in_app \
+            .set_items_active_state_based_on_im_content(False)
+
+    def set_only_pool_in_screen(self):
+        app = self.app
+        app.is_debug and log.debug("Set only the pool in the screen.")
+        app.images_pool.is_full_canvas = True
+
+        app.selected_im_content = app.images_pool
+
+        self.set_no_tiers_in_group()
+        self.images_pools.add(self.images_pools_all)
+
+        app.sel_im_content_page = 0
+
+        for im in app.images_pool.content_images:
+            self.frame_images.add(im)
+
+        app.images_pool.calculate_content_images_position()
+
+        if app.selected_image:
+            self.frame_images.add(app.selected_image)
+
+        # Deactivate GUI elements
+        app.screen_pause.ui_in_app \
+            .set_items_active_state_based_on_im_content(False)
+
+    def reset_tiers_and_pool_in_screen(self):
+        app = self.app
+        app.is_debug and log.debug(
             "Reset tiers group to its normal state. "
             "All tiers will be rendered in the screen.")
 
@@ -161,10 +208,29 @@ class Level:
         self.frame_images.add(self.frame_images_all)
         self.images_pools.add(self.images_pools_all)
 
-        self.app.sel_tier_page = 0
+        app.selected_im_content = None
+        app.sel_im_content_page = 0
+        app.images_pool.is_full_canvas = False
+
+        selected_image = app.selected_image
+        is_zoom_image = len(self.zoom_images) > 0
+
+        if selected_image:
+            app.restore_selected_image_last_tier_if_needed()
 
         for content_tier in self.content_tiers_all:
             content_tier.calculate_content_images_position()
+
+        app.images_pool.calculate_content_images_position()
+
+        if selected_image:
+            select_frame_image(selected_image, self.app)
+            if is_zoom_image:
+                app.level.zoom_images.add(app.zoom_image)
+
+        # Activate GUI elements
+        app.screen_pause.ui_in_app \
+            .set_items_active_state_based_on_im_content(True)
 
     def add_actors(self, actors):
         for actor in actors:
@@ -199,9 +265,9 @@ class Level:
         if os.path.isdir(directory_path):
             file_names = get_image_file_names_in_dir(directory_path)
 
-        im_count = len(app.level.frame_images)
+        im_count = len(app.level.frame_images_all)
         items = []
-        for i, file_name in enumerate(file_names, start=im_count + 1):
+        for file_name in file_names:
             if im_count >= FRAME_IMAGES_MAX:
                 log.warning(
                     f"Max limit of {FRAME_IMAGES_MAX} items exceeded. "
@@ -215,7 +281,7 @@ class Level:
                 f"Add new image that is not in the saved file: {file_name}")
 
             try:
-                item = FrameImage(0, -500, app, num=i, name=file_name)
+                item = FrameImage(0, -500, app, name=file_name)
             except Exception as e:
                 log.warning(
                     "Error while creating frame image from file: "
@@ -231,20 +297,9 @@ class Level:
 
     @staticmethod
     def factory(levels_module, app):
-        return [getattr(levels_module, f"Level{level_id}")(level_id, app)
-                for level_id in range(1, N_LEVELS + 1)]
-
-    @staticmethod
-    def levels_completed_ids(app):
-        return [x.id for x in app.levels if x.completed]
-
-    @staticmethod
-    def levels_completed_names(app):
-        return [x.name for x in app.levels if x.completed]
-
-    @staticmethod
-    def levels_completed_count(app):
-        return sum(1 for x in app.levels if x.completed)
+        return [
+            getattr(levels_module, f"Level{level_id}")(level_id, app)
+            for level_id in range(1, N_LEVELS + 1)]
 
     @staticmethod
     def hide_selected_image(app):
@@ -256,9 +311,17 @@ class Level:
             app.selected_image)
 
         app.selected_image = None
+        app.user.stats['im_selected_name'] = ''
         app.level.zoom_images.empty()
         app.is_selector_visible = True
 
     @staticmethod
-    def clean_data():
+    def unhide_image(frame_image, app):
+        app.level.frame_images_all.add([frame_image])
+        app.level.frame_images.add([frame_image])
+
+    @staticmethod
+    def clean_data(app):
         clean_data()
+        del app.level
+        del app.levels

@@ -232,6 +232,125 @@ class Level:
         app.screen_pause.ui_in_app \
             .set_items_active_state_based_on_im_content(True)
 
+    def move_all_images_from_all_tiers_to_pool(self):
+        app = self.app
+        app.is_debug and log.debug(
+            "Moving all items from all tiers to the pool.")
+
+        for tier in self.tiers_all:
+            for item in tier.content_tier.content_images:
+                app.images_pool.append_content_image(
+                    item, calc_positions=False)
+
+            tier.content_tier.content_images.clear()
+
+        app.images_pool.calculate_content_images_position()
+
+    def move_archive_items_to_pool(self):
+        app = self.app
+        app.is_debug and log.debug(
+            "Moving all images from the archive to the pool.")
+
+        for item in self.tier_archive.content_tier.content_images:
+            app.level.frame_images_all.add([item])
+            app.level.frame_images.add([item])
+            app.images_pool.append_content_image(
+                item, calc_positions=False)
+
+        self.tier_archive.content_tier.content_images.clear()
+
+        app.images_pool.calculate_content_images_position()
+
+    def move_tier_items_to_archive(self, tier_name):
+        if not tier_name:
+            return
+
+        app = self.app
+        app.is_debug and log.debug(
+            "Moving all images from the selected tier to the archive.")
+
+        tier = self.tiers_names[tier_name]
+
+        for item in tier.content_tier.content_images:
+            self.tier_archive.content_tier.append_content_image(
+                item, calc_positions=False)
+            item.kill()
+
+        tier.content_tier.content_images.clear()
+
+        self.tier_archive.content_tier.calculate_content_images_position()
+
+    def move_pool_items_to_archive(self):
+        app = self.app
+        app.is_debug and log.debug(
+            "Moving all images from the pool to the archive.")
+
+        for item in app.images_pool.content_images:
+            self.tier_archive.content_tier.append_content_image(
+                item, calc_positions=False)
+            item.kill()
+
+        app.images_pool.content_images.clear()
+
+        self.tier_archive.content_tier.calculate_content_images_position()
+
+    def move_archive_items_to_tier(self, tier_name):
+        if not tier_name:
+            return
+
+        app = self.app
+        app.is_debug and log.debug(
+            "Moving all images from the archive to the selected tier.")
+
+        tier = self.tiers_names[tier_name]
+
+        for item in self.tier_archive.content_tier.content_images:
+            app.level.frame_images_all.add([item])
+            app.level.frame_images.add([item])
+            tier.content_tier.append_content_image(
+                item, calc_positions=False)
+
+        self.tier_archive.content_tier.content_images.clear()
+
+        tier.content_tier.calculate_content_images_position()
+
+    def move_pool_items_to_tier(self, tier_name):
+        if not tier_name:
+            return
+
+        app = self.app
+        app.is_debug and log.debug(
+            "Moving all images from the pool to the selected tier.")
+
+        tier = self.tiers_names[tier_name]
+
+        for item in app.images_pool.content_images:
+            tier.content_tier.append_content_image(
+                item, calc_positions=False)
+
+        app.images_pool.content_images.clear()
+
+        tier.content_tier.calculate_content_images_position()
+
+    def move_tier_items_to_pool(self, tier_name):
+        if not tier_name:
+            return
+
+        app = self.app
+        app.is_debug and log.debug(
+            "Moving all images from the selected tier to the pool.")
+
+        tier = self.tiers_names[tier_name]
+
+        for item in tier.content_tier.content_images:
+            app.images_pool.append_content_image(
+                item, calc_positions=False)
+
+        tier.content_tier.content_images.clear()
+
+        app.images_pool.calculate_content_images_position()
+
+
     def add_actors(self, actors):
         for actor in actors:
             self.app.is_log_debug and log.debug(

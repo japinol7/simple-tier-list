@@ -52,30 +52,32 @@ def create_text_dialog_msg(
     if obj.items.get('text_message_window'):
         obj.items['text_message_window'].kill()
 
-    obj.items['text_message_window'] = pgui.windows.ui_message_window.UIMessageWindow(
-        rect=rect or pg.Rect((406, 450), (350, 194)),
-        manager=obj.manager,
-        html_message=text,
-        window_title=title,
-        object_id=pgui.core.ObjectID(
-            class_id='@dialog_msgs', object_id='#text_msg'),
-        visible=visible,
-        )
+    obj.items['text_message_window'] = pgui.windows.ui_message_window. \
+        UIMessageWindow(
+            rect=rect or pg.Rect((406, 450), (350, 194)),
+            manager=obj.manager,
+            html_message=text,
+            window_title=title,
+            object_id=pgui.core.ObjectID(
+                class_id='@dialog_msgs', object_id='#text_msg'),
+            visible=visible,
+            )
 
 
 def create_error_dialog_msg(obj, text, rect=None, visible=True):
     if obj.items.get('error_message_window'):
         obj.items['error_message_window'].kill()
 
-    obj.items['error_message_window'] = pgui.windows.ui_message_window.UIMessageWindow(
-        rect=rect or pg.Rect((406, 450), (350, 194)),
-        manager=obj.manager,
-        html_message=text,
-        window_title="ERROR",
-        object_id=pgui.core.ObjectID(
-            class_id='@dialog_msgs', object_id='#error_msg'),
-        visible=visible,
-        )
+    obj.items['error_message_window'] = pgui.windows.ui_message_window. \
+        UIMessageWindow(
+            rect=rect or pg.Rect((406, 450), (350, 194)),
+            manager=obj.manager,
+            html_message=text,
+            window_title="ERROR",
+            object_id=pgui.core.ObjectID(
+                class_id='@dialog_msgs', object_id='#error_msg'),
+            visible=visible,
+            )
 
 
 def create_confirmation_dialog_msg(
@@ -85,15 +87,16 @@ def create_confirmation_dialog_msg(
     if obj.items.get(items_key):
         obj.items[items_key].kill()
 
-    obj.items[items_key] = pgui.windows.ui_confirmation_dialog.UIConfirmationDialog(
-        rect=pg.Rect((406, 450), (350, 205)),
-        manager=obj.manager,
-        action_long_desc=text,
-        window_title=title,
-        action_short_name=action_short_text,
-        blocking=True,
-        visible=visible,
-        )
+    obj.items[items_key] = pgui.windows.ui_confirmation_dialog. \
+        UIConfirmationDialog(
+            rect=pg.Rect((406, 450), (350, 205)),
+            manager=obj.manager,
+            action_long_desc=text,
+            window_title=title,
+            action_short_name=action_short_text,
+            blocking=True,
+            visible=visible,
+            )
 
 
 def save_app_ui_action(ui_manager):
@@ -163,7 +166,8 @@ def save_app_directory_ui_action(
 
         if not ui_manager.app.is_start_screen:
             TextMsg.create_abs(
-                "Saving full tier list to new directory...", ui_manager.app)
+                "Saving full tier list to new directory...",
+                ui_manager.app)
 
     except CannotSaveEmptyAppException as e:
         log.warning(f"ERROR: Cannot save current Tier List: {e}")

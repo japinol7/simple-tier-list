@@ -63,6 +63,7 @@ class ContentTier(ActorItem):
     def append_content_image(self, content_image, calc_positions=True):
         self.content_images.append(content_image)
         content_image.tier = self
+        content_image.pool = None
 
         if calc_positions:
             self.calculate_content_images_position()
@@ -72,6 +73,7 @@ class ContentTier(ActorItem):
     def insert_content_image(self, i, content_image):
         self.content_images.insert(i, content_image)
         content_image.tier = self
+        content_image.pool = None
         self.calculate_content_images_position()
         content_image.clean_previous_tier_position()
 

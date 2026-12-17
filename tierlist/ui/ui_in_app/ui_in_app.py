@@ -66,10 +66,35 @@ class UIInApp:
         if self.items.get('delete_image_confirm_dialog'):
             self.items['delete_image_confirm_dialog'].hide()
 
+        if self.items.get('move_all_tiers_items_to_pool_confirm_dialog'):
+            self.items['move_all_tiers_items_to_pool_confirm_dialog'].hide()
+        if self.items.get('move_archive_items_to_pool_confirm_dialog'):
+            self.items['move_archive_items_to_pool_confirm_dialog'].hide()
+        if self.items.get('move_tier_items_to_archive_confirm_dialog'):
+            self.items['move_tier_items_to_archive_confirm_dialog'].hide()
+        if self.items.get('move_pool_items_to_archive_confirm_dialog'):
+            self.items['move_pool_items_to_archive_confirm_dialog'].hide()
+        if self.items.get('move_archive_items_to_tier_confirm_dialog'):
+            self.items['move_archive_items_to_tier_confirm_dialog'].hide()
+        if self.items.get('move_pool_items_to_tier_confirm_dialog'):
+            self.items['move_pool_items_to_tier_confirm_dialog'].hide()
+        if self.items.get('move_tier_items_to_pool_confirm_dialog'):
+            self.items['move_tier_items_to_pool_confirm_dialog'].hide()
+
         self.items['tier_selection_list'].hide()
+        self.items['move_images_text_box'].hide()
+        self.items['move_all_tiers_items_to_pool_button'].hide()
+        self.items['move_archive_items_to_pool_button'].hide()
+        self.items['move_tier_items_to_archive_button'].hide()
+        self.items['move_pool_items_to_archive_button'].hide()
+        self.items['move_archive_items_to_tier_button'].hide()
+        self.items['move_pool_items_to_tier_button'].hide()
+        self.items['move_tier_items_to_pool_button'].hide()
+        self.items['move_images_placeholder_button'].hide()
         self.items['frame_image_selection_list'].hide()
         self.items['text_entry_line'].hide()
         self.items['frame_image_count_text_box'].hide()
+
         self.items['filter_on_tiers_checkbox'].hide()
         self.items['filter_only_archive_checkbox'].hide()
         self.items['get_frame_image_button'].hide()
@@ -90,9 +115,24 @@ class UIInApp:
         load_button = self.items['load_images_ok_button']
         shuffle_button = self.items['shuffle_pool_images_button']
 
+        mv_all_tiers_to_pool_bt = self.items['move_all_tiers_items_to_pool_button']
+        mv_archive_to_pool_bt = self.items['move_archive_items_to_pool_button']
+        mv_tier_to_archive_bt = self.items['move_tier_items_to_archive_button']
+        mv_pool_to_archive_bt = self.items['move_pool_items_to_archive_button']
+        mv_archive_to_tier_bt = self.items['move_archive_items_to_tier_button']
+        mv_pool_to_tier_bt = self.items['move_pool_items_to_tier_button']
+        mv_tier_to_pool_bt = self.items['move_tier_items_to_pool_button']
+
         if is_active:
             load_button.enable()
             shuffle_button.enable()
+            mv_all_tiers_to_pool_bt.enable()
+            mv_archive_to_pool_bt.enable()
+            mv_tier_to_archive_bt.enable()
+            mv_pool_to_archive_bt.enable()
+            mv_archive_to_tier_bt.enable()
+            mv_pool_to_tier_bt.enable()
+            mv_tier_to_pool_bt.enable()
             return
 
         load_button.disable()
@@ -101,6 +141,15 @@ class UIInApp:
                 and not self.app.selected_im_content.is_pool):
             shuffle_button.disable()
 
+        if self.app.selected_im_content:
+            mv_all_tiers_to_pool_bt.disable()
+            mv_archive_to_pool_bt.disable()
+            mv_tier_to_archive_bt.disable()
+            mv_pool_to_archive_bt.disable()
+            mv_archive_to_tier_bt.disable()
+            mv_pool_to_tier_bt.disable()
+            mv_tier_to_pool_bt.disable()
+
     def load_images_run_action(self):
         load_images(self.app)
 
@@ -108,19 +157,124 @@ class UIInApp:
         self.app.screen_pause.done = True
 
     def delete_selected_image_run_action(self):
-        delete_selected_frame_image(self.app)
-
+        app = self.app
         self.hide_additional_app_items()
-        TextMsg.create_abs("Deleting current selected image...", self.app)
-        self.app.screen_pause.done = True
+
+        delete_selected_frame_image(app)
+
+        TextMsg.create_abs("Deleting current selected image...", app)
+        app.screen_pause.done = True
+
+    def move_all_tiers_items_to_pool_run_action(self):
+        app = self.app
+        self.hide_additional_app_items()
+
+        app.level.move_all_images_from_all_tiers_to_pool()
+
+        TextMsg.create_abs("Moving all images from all tiers to the pool...", app)
+        app.screen_pause.done = True
+
+    def move_archive_items_to_pool_run_action(self):
+        app = self.app
+        self.hide_additional_app_items()
+
+        app.level.move_archive_items_to_pool()
+
+        TextMsg.create_abs("Moving all images from the archive to the pool...", app)
+        app.screen_pause.done = True
+
+    def move_tier_items_to_archive_run_action(self):
+        tier_name = self.items['tier_selection_list'].get_single_selection()
+
+        if not tier_name:
+            return
+
+        app = self.app
+        self.hide_additional_app_items()
+
+        app.level.move_tier_items_to_archive(tier_name)
+
+        TextMsg.create_abs(
+            f"Moving all images from the selected tier {tier_name} to the archive...",
+            app)
+        app.screen_pause.done = True
+
+    def move_pool_items_to_archive_run_action(self):
+        app = self.app
+        self.hide_additional_app_items()
+
+        app.level.move_pool_items_to_archive()
+
+        TextMsg.create_abs(
+            f"Moving all images from the pool to the archive...",
+            app)
+        app.screen_pause.done = True
+
+    def move_archive_items_to_tier_run_action(self):
+        tier_name = self.items['tier_selection_list'].get_single_selection()
+
+        if not tier_name:
+            return
+
+        app = self.app
+        self.hide_additional_app_items()
+
+        app.level.move_archive_items_to_tier(tier_name)
+
+        TextMsg.create_abs(
+            "Moving all images from the archive to the selected tier...",
+            app)
+        app.screen_pause.done = True
+
+    def move_pool_items_to_tier_run_action(self):
+        tier_name = self.items['tier_selection_list'].get_single_selection()
+
+        if not tier_name:
+            return
+
+        app = self.app
+        self.hide_additional_app_items()
+
+        app.level.move_pool_items_to_tier(tier_name)
+
+        TextMsg.create_abs(
+            "Moving all images from the pool to the selected tier...",
+            app)
+        app.screen_pause.done = True
+
+    def move_tier_items_to_pool_run_action(self):
+        tier_name = self.items['tier_selection_list'].get_single_selection()
+
+        if not tier_name:
+            return
+
+        app = self.app
+        self.hide_additional_app_items()
+
+        app.level.move_tier_items_to_pool(tier_name)
+
+        TextMsg.create_abs(
+            "Moving all images from the selected tier to the pool...",
+            app)
+        app.screen_pause.done = True
 
     def _add_items(self):
 
         def tiers_action():
             self.hide_additional_app_items()
             tiers = [x.name for x in self.app.level.tiers]
+
             self.items['tier_selection_list'].set_item_list(tiers)
             self.items['tier_selection_list'].show()
+            self.items['move_images_text_box'].show()
+            self.items['move_all_tiers_items_to_pool_button'].show()
+            self.items['move_archive_items_to_pool_button'].show()
+            self.items['move_tier_items_to_archive_button'].show()
+            self.items['move_pool_items_to_archive_button'].show()
+            self.items['move_archive_items_to_tier_button'].show()
+            self.items['move_pool_items_to_tier_button'].show()
+            self.items['move_tier_items_to_pool_button'].show()
+            self.items['move_images_placeholder_button'].show()
 
         def get_frame_images_from_pool_filtered(filter_):
             return sorted(
@@ -157,7 +311,8 @@ class UIInApp:
                 frame_images = get_frame_images_from_pool_filtered(text_filter)
 
             self.items['frame_image_count_text_box'].set_text(
-                f"Images in {filter_component_name:5}:  {len(frame_images)}".center(24))
+                f"Images in {filter_component_name:5}:  "
+                f"{len(frame_images)}".center(24))
 
             return frame_images
 
@@ -202,6 +357,86 @@ class UIInApp:
 
         def save_app_directory_action():
             save_app_directory_ui_action(self, persist_app_before_copy=True)
+
+        def move_all_tiers_items_to_pool_action():
+            create_confirmation_dialog_msg(
+                self, "Are you sure you want to "
+                      "move all images from all tiers to the pool?",
+                title="Move Images from All Tiers to Pool",
+                action_short_text="Move Images",
+                items_key='move_all_tiers_items_to_pool_confirm_dialog')
+
+        def move_archive_items_to_pool_action():
+            create_confirmation_dialog_msg(
+                self, "Are you sure you want to "
+                      "move all images from the archive to the pool?",
+                title="Move Images from Archive to Pool",
+                action_short_text="Move Images",
+                items_key='move_archive_items_to_pool_confirm_dialog')
+
+        def move_tier_items_to_archive_action():
+            tier_name = self.items['tier_selection_list'].get_single_selection()
+
+            if not tier_name:
+                return
+
+            create_confirmation_dialog_msg(
+                self, "Are you sure you want to "
+                      "move all images from the selected tier to the archive?",
+                title="Move Images from Selected Tier to Archive",
+                action_short_text="Move Images",
+                items_key='move_tier_items_to_archive_confirm_dialog')
+
+        def move_pool_items_to_archive_action():
+            create_confirmation_dialog_msg(
+                self, "Are you sure you want to "
+                      "move all images from the pool to the archive?",
+                title="Move Images from Pool to Archive",
+                action_short_text="Move Images",
+                items_key='move_pool_items_to_archive_confirm_dialog')
+
+        def move_archive_items_to_tier_action():
+            tier_name = self.items['tier_selection_list'].get_single_selection()
+
+            if not tier_name:
+                return
+
+            create_confirmation_dialog_msg(
+                self, "Are you sure you want to "
+                      "move all images from the archive to the selected tier?",
+                title="Move Images from Archive to Selected Tier",
+                action_short_text="Move Images",
+                items_key='move_archive_items_to_tier_confirm_dialog')
+
+        def move_pool_items_to_tier_action():
+            tier_name = self.items['tier_selection_list'].get_single_selection()
+
+            if not tier_name:
+                return
+
+            create_confirmation_dialog_msg(
+                self, "Are you sure you want to "
+                      "move all images from the pool to the selected tier?",
+                title="Move Images from Pool to Selected Tier",
+                action_short_text="Move Images",
+                items_key='move_pool_items_to_tier_confirm_dialog')
+
+        def move_tier_items_to_pool_action():
+            tier_name = self.items['tier_selection_list'].get_single_selection()
+
+            if not tier_name:
+                return
+
+            create_confirmation_dialog_msg(
+                self, "Are you sure you want to "
+                      "move all images from the selected tier to the pool?",
+                title="Move Images from Selected Tier to Pool",
+                action_short_text="Move Images",
+                items_key='move_tier_items_to_pool_confirm_dialog')
+
+        def move_images_placeholder_action():
+            """Just a placeholder button."""
+            return
 
         def filter_frame_image_action():
             # Check whether is necessary to recalculate filter
@@ -311,42 +546,42 @@ class UIInApp:
         button_pos_y += UI_Y_SPACE_BETWEEN_BUTTONS
         self.items['frame_images_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((button_pos_x, button_pos_y), button_size),
-            text="Find images",
+            text="Find Images",
             manager=self.manager,
             command=frame_images_action,
             )
         button_pos_y += UI_Y_SPACE_BETWEEN_BUTTONS
         self.items['load_images_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((button_pos_x, button_pos_y), button_size),
-            text="Load images",
+            text="Load Images",
             manager=self.manager,
             command=load_images_action,
             )
         button_pos_y += UI_Y_SPACE_BETWEEN_BUTTONS
         self.items['save_app_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((button_pos_x, button_pos_y), button_size),
-            text="Save full to new dir",
+            text="Save Full to New Dir",
             manager=self.manager,
             command=save_app_action,
             )
         button_pos_y += UI_Y_SPACE_BETWEEN_BUTTONS
         self.items['quick_save_app_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((button_pos_x, button_pos_y), button_size),
-            text="Quick save",
+            text="Quick Save",
             manager=self.manager,
             command=quick_save_app_action,
             )
         button_pos_y += UI_Y_SPACE_BETWEEN_BUTTONS
         self.items['more_actions_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((button_pos_x, button_pos_y), button_size),
-            text="Actions, more actions",
+            text="Actions, More Actions",
             manager=self.manager,
             command=more_actions_action,
             )
         button_pos_y += UI_Y_SPACE_BETWEEN_BUTTONS
         self.items['continue_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((button_pos_x, button_pos_y), button_size),
-            text="Do continue",
+            text="Do Continue",
             manager=self.manager,
             command=continue_app_action,
             )
@@ -359,6 +594,72 @@ class UIInApp:
             item_list=[],
             visible=False,
             ))
+        self.items['move_images_text_box'] = pgui.elements.UITextBox(
+            relative_rect=pg.Rect((520, 470), (290, 40)),
+            html_text="Move Images from ____ to ____".center(45),
+            manager=self.manager,
+            plain_text_display_only=True,
+            visible=False,
+            )
+        self.items['move_all_tiers_items_to_pool_button'] = pgui.elements.UIButton(
+            relative_rect=pg.Rect((450, 520), (200, 40)),
+            text="All Tiers --> Pool",
+            manager=self.manager,
+            command=move_all_tiers_items_to_pool_action,
+            visible=False,
+            )
+        self.items['move_pool_items_to_tier_button'] = pgui.elements.UIButton(
+            relative_rect=pg.Rect((450, 570), (200, 40)),
+            text="Pool --> Selected Tier",
+            manager=self.manager,
+            command=move_pool_items_to_tier_action,
+            visible=False,
+            )
+        self.items['move_tier_items_to_pool_button'] = pgui.elements.UIButton(
+            relative_rect=pg.Rect((450, 620), (200, 40)),
+            text="Selected Tier --> Pool",
+            manager=self.manager,
+            command=move_tier_items_to_pool_action,
+            visible=False,
+            )
+        self.items['move_images_placeholder_button'] = pgui.elements.UIButton(
+            relative_rect=pg.Rect((450, 670), (200, 40)),
+            text="",
+            manager=self.manager,
+            command=move_images_placeholder_action,
+            visible=False,
+            )
+        # Just a placeholder button. Always disabled
+        self.items['move_images_placeholder_button'].disable()
+
+        self.items['move_archive_items_to_pool_button'] = pgui.elements.UIButton(
+            relative_rect=pg.Rect((680, 520), (200, 40)),
+            text="Archive --> Pool",
+            manager=self.manager,
+            command=move_archive_items_to_pool_action,
+            visible=False,
+            )
+        self.items['move_tier_items_to_archive_button'] = pgui.elements.UIButton(
+            relative_rect=pg.Rect((680, 570), (200, 40)),
+            text="Selected Tier --> Archive",
+            manager=self.manager,
+            command=move_tier_items_to_archive_action,
+            visible=False,
+            )
+        self.items['move_pool_items_to_archive_button'] = pgui.elements.UIButton(
+            relative_rect=pg.Rect((680, 620), (200, 40)),
+            text="Pool --> Archive",
+            manager=self.manager,
+            command=move_pool_items_to_archive_action,
+            visible=False,
+            )
+        self.items['move_archive_items_to_tier_button'] = pgui.elements.UIButton(
+            relative_rect=pg.Rect((680, 670), (200, 40)),
+            text="Archive --> Selected Tier",
+            manager=self.manager,
+            command=move_archive_items_to_tier_action,
+            visible=False,
+            )
 
         # Components for: Frame image selection list
         self.items['frame_image_selection_list'] = (pgui.elements.ui_selection_list.
@@ -375,33 +676,33 @@ class UIInApp:
             visible=False,
             ))
         self.items['frame_image_count_text_box'] = pgui.elements.UITextBox(
-            relative_rect=pg.Rect((1068, 461), (188, 42)),
+            relative_rect=pg.Rect((1068, 461), (200, 42)),
             html_text="Images count:",
             manager=self.manager,
             plain_text_display_only=True,
             visible=False,
             )
         self.items['filter_on_tiers_checkbox'] = pgui.elements.UICheckBox(
-            relative_rect=pg.Rect((1070, 547), (56, 40)),
+            relative_rect=pg.Rect((1070, 547), (68, 40)),
             text="Filter on tiers",
             manager=self.manager,
             visible=False,
             )
         self.items['filter_only_archive_checkbox'] = pgui.elements.UICheckBox(
-            relative_rect=pg.Rect((1070, 590), (56, 40)),
+            relative_rect=pg.Rect((1070, 590), (68, 40)),
             text="Filter only archive",
             manager=self.manager,
             visible=False,
             )
         self.items['filter_frame_image_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((1070, 633), (188, 40)),
-            text="Apply filter",
+            relative_rect=pg.Rect((1070, 633), (194, 40)),
+            text="Apply Filter",
             manager=self.manager,
             command=filter_frame_image_action,
             visible=False,
             )
         self.items['get_frame_image_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((1070, 676), (188, 40)),
+            relative_rect=pg.Rect((1070, 676), (194, 40)),
             text="Get Selected",
             manager=self.manager,
             command=get_frame_image_action,
@@ -410,8 +711,8 @@ class UIInApp:
 
         # Components for: Load images
         self.items['load_images_ok_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((200, 635), (368, 40)),
-            text="Load images from 'upload_images' directory",
+            relative_rect=pg.Rect((200, 554), (368, 40)),
+            text="Load Images from 'upload_images' directory",
             manager=self.manager,
             command=load_images_ok_action,
             visible=False,
@@ -438,21 +739,21 @@ class UIInApp:
         # Components for: More Actions
         self.items['delete_selected_image_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((200, 615), (368, 40)),
-            text="Delete selected image",
+            text="Delete Selected Image",
             manager=self.manager,
             command=delete_selected_image_action,
             visible=False,
             )
         self.items['hide_selected_image_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((200, 660), (368, 40)),
-            text="Hide selected image",
+            text="Hide Selected Image",
             manager=self.manager,
             command=hide_selected_image_action,
             visible=False,
             )
         self.items['shuffle_pool_images_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((200, 705), (368, 40)),
-            text="Shuffle pool images",
+            text="Shuffle Pool Images",
             manager=self.manager,
             command=shuffle_pool_images_action,
             visible=False,

@@ -77,6 +77,7 @@ class ImagesPool(ActorItem):
     def append_content_image(self, content_image, calc_positions=True):
         self.content_images.append(content_image)
         content_image.pool = self.app.images_pool
+        content_image.tier = None
 
         if calc_positions:
             self.calculate_content_images_position()
@@ -86,6 +87,7 @@ class ImagesPool(ActorItem):
     def insert_content_image(self, i, content_image):
         self.content_images.insert(i, content_image)
         content_image.pool = self.app.images_pool
+        content_image.tier = None
         self.calculate_content_images_position()
         content_image.clean_previous_tier_position()
 

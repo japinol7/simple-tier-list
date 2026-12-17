@@ -106,6 +106,27 @@ class ScreenPause(ScreenBase):
                         'load_images_confirm_dialog', 'no_key'):
                     self.ui_in_app.load_images_run_action()
                 elif event.ui_element == self.ui_in_app.items.get(
+                        'move_all_tiers_items_to_pool_confirm_dialog', 'no_key'):
+                    self.ui_in_app.move_all_tiers_items_to_pool_run_action()
+                elif event.ui_element == self.ui_in_app.items.get(
+                        'move_archive_items_to_pool_confirm_dialog', 'no_key'):
+                    self.ui_in_app.move_archive_items_to_pool_run_action()
+                elif event.ui_element == self.ui_in_app.items.get(
+                        'move_tier_items_to_archive_confirm_dialog', 'no_key'):
+                    self.ui_in_app.move_tier_items_to_archive_run_action()
+                elif event.ui_element == self.ui_in_app.items.get(
+                        'move_pool_items_to_archive_confirm_dialog', 'no_key'):
+                    self.ui_in_app.move_pool_items_to_archive_run_action()
+                elif event.ui_element == self.ui_in_app.items.get(
+                        'move_archive_items_to_tier_confirm_dialog', 'no_key'):
+                    self.ui_in_app.move_archive_items_to_tier_run_action()
+                elif event.ui_element == self.ui_in_app.items.get(
+                        'move_pool_items_to_tier_confirm_dialog', 'no_key'):
+                    self.ui_in_app.move_pool_items_to_tier_run_action()
+                elif event.ui_element == self.ui_in_app.items.get(
+                        'move_tier_items_to_pool_confirm_dialog', 'no_key'):
+                    self.ui_in_app.move_tier_items_to_pool_run_action()
+                elif event.ui_element == self.ui_in_app.items.get(
                         'delete_image_confirm_dialog', 'no_key'):
                     self.ui_in_app.delete_selected_image_run_action()
 
@@ -129,14 +150,14 @@ class ScreenPause(ScreenBase):
             # Draw rectangle to clean text messages for actions.
             # Necessary to clean text messages rendered from the main screen
             self.app.screen.fill(
-                pg.Color(0, 0, 0), pg.Rect(MSG_ABSOLUTE_X, MSG_ABSOLUTE_Y, 602, 31))
+                pg.Color(0, 0, 0), pg.Rect(MSG_ABSOLUTE_X, MSG_ABSOLUTE_Y, 759, 31))
 
             # Draw rectangle under checkbox components when visible
             if self.ui_in_app.items['filter_on_tiers_checkbox'].visible:
                 self.app.screen.fill(
-                    pg.Color(32, 32, 32), pg.Rect(1070, 547, 188, 40))
+                    pg.Color(32, 32, 32), pg.Rect(1070, 547, 194, 40))
                 self.app.screen.fill(
-                    pg.Color(32, 32, 32), pg.Rect(1070, 590, 188, 40))
+                    pg.Color(32, 32, 32), pg.Rect(1070, 590, 194, 40))
 
             ui_in_app_manager.draw_ui(self.app.screen)
 

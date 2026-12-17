@@ -28,9 +28,16 @@ A simple tier list manager implemented in Python.
 
 * **SABCDE + X + Pool System:** Rank items across six standard tiers, stage unranked items in the bottom **Pool**, or hide items in archive layer **X** without deleting them.
 * **Built-in Search & Filtering:** Search your pool, active tiers, or hidden archive by filename with instant filtering and one-click selection.
-* **Tier Isolation & Scrolling:** Right-click any tier header to isolate it on screen and scroll through large collections (84+ items per tier).
+* **Tier and Pool Isolation & Scrolling:** Right-click any tier header to isolate it on screen and scroll through large collections (84+ items per tier). Right-click in a free space of the Pool to isolate it.
+  * The following keyboard shortcuts also toggle tier/pool isolation: s, a, b, c, d, e, z (pool).
 * **Quick Image Inspection:** Right-click any item to zoom in, with shortcuts to dock the preview left, right, or floating at your cursor.
 * **Self-Contained Project Saves:** Export full tier lists (including images and thumbnails) into named directories, or use Quick Save while working.
+* **Periodic Auto Quick-Save:** Automatically write main data files such as`items_not_initial.json` in the background every 3 minutes during active sessions.
+  * Note that returning to the main menu also triggers a quick save (and a quick backup).
+* **Quick Backup:** Quick saves trigger automatic quick backups of main data files inside the directory `save_data/save_data/backup/` before performing the quick save.
+  * You can restore the last backup using the menu action: `Main Menu -> Actions, more actions -> Restore Last Backup Data`.
+* **Reset Thumbnails:** You can clear cached thumbnails saved in `save_data/save_data/images/thumbnails/` for the active working tier list so corrupted cached thumbnails regenerate cleanly on next session start.
+  * Menu action: `Main Menu -> Actions, more actions -> Reset Thumbnails`.
 
 ---
 
@@ -128,7 +135,7 @@ When importing images from `upload_images/`, the application scans top-level fil
 | `s`, `a`, `b` | Toggle the isolation mode of the respecting tier list |
 | `c`, `d`, `e` | Toggle the isolation mode of the respecting tier list |
 | `z` | Toggle the isolation mode of the pool |
-| `r` | Reset the selected image to its previous position (if it was in a tier) |
+| `r` | Restore the selected image to its previous position (if it was in a tier) |
 | `f` / `Ctrl + f` | Quick menu access (same as `^d` → *Find images* → *Filter*) |
 | `>` | Set the zoomed image position to the right side of the screen (default) |
 | `<` | Set the zoomed image position to the left side of the screen |

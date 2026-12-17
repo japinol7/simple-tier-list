@@ -11,6 +11,9 @@
 * **Quick Backup:** Add quick backup of main data files inside the directory `save_data/save_data/backup/` before performing a quick save.
 * **Restore Last Backup Data:** Add a menu action to restore last backup data for troubleshooting when something goes wrong while saving the tier state data. Proposed menu action: `Main Menu -> Actions, more actions -> Restore Last Backup Data`.
 * **Add keyboard shortcuts to toggle tier isolation:** Add keyboard shortcuts to toggle tier isolation: s, a, b, c, d, e, z (pool).
+* **Move All Images from a Tier to the Pool:** Add a menu option to move all frame images from a tier to the pool. Also, add a menu option to move all frame images from all tiers to the pool.
+* **Move All Images from the Archive to the Pool:** Add a menu option to move all frame images from the archive to the pool. This action will unhide all the hidden images.
+* Add menu options to move all frame images from all tiers, a tier, the pool or the archive to a tier, the pool or the archive.
 
 <br>
 

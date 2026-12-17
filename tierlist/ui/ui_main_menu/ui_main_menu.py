@@ -259,19 +259,19 @@ class UIMainMenu:
 
         button_pos_x = 100
         button_pos_y = 380
-        button_size = 170, 40
+        button_size = 182, 40
 
         # Components for: Menu buttons
         self.items['new_app_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((button_pos_x, button_pos_y), button_size),
-            text="New tier list",
+            text="New Tier List",
             manager=self.manager,
             command=new_app_action,
             )
         button_pos_y += UI_Y_SPACE_BETWEEN_BUTTONS
         self.items['continue_app_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((button_pos_x, button_pos_y), button_size),
-            text="Do continue tier list",
+            text="Do Continue Tier List",
             manager=self.manager,
             command=continue_app_action,
             visible=True,
@@ -288,7 +288,7 @@ class UIMainMenu:
         button_pos_y += UI_Y_SPACE_BETWEEN_BUTTONS
         self.items['save_app_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((button_pos_x, button_pos_y), button_size),
-            text="Save full to new dir",
+            text="Save Full to New Dir",
             manager=self.manager,
             command=save_app_action,
             visible=True,
@@ -296,7 +296,7 @@ class UIMainMenu:
         button_pos_y += UI_Y_SPACE_BETWEEN_BUTTONS
         self.items['more_actions_button'] = pgui.elements.UIButton(
             relative_rect=pg.Rect((button_pos_x, button_pos_y), button_size),
-            text="Actions, more actions",
+            text="Actions, More Actions",
             manager=self.manager,
             command=more_actions_action,
             )
@@ -315,23 +315,23 @@ class UIMainMenu:
             command=quit_app_action,
             )
 
-        # Components for: Load app data, also delete
+        # Components for: Load app data, delete previous save data
         self.items['load_app_selection_list'] = pgui.elements \
             .ui_selection_list.UISelectionList(
-            relative_rect=pg.Rect((290, 395), (285, 300)),
+            relative_rect=pg.Rect((310, 395), (285, 300)),
             manager=self.manager,
             item_list=[],
             visible=False,
             )
         self.items['load_app_ok_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((578, 470), button_size),
+            relative_rect=pg.Rect((610, 500), button_size),
             text="Load Selected",
             manager=self.manager,
             command=load_app_directory_action,
             visible=False,
             )
         self.items['delete_app_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((578, 520), button_size),
+            relative_rect=pg.Rect((610, 550), button_size),
             text="Delete Selected",
             manager=self.manager,
             command=delete_app_directory_confirmation,
@@ -341,7 +341,7 @@ class UIMainMenu:
         # Components for: Save app data
         self.items['text_entry_line_filename'] = pgui.elements.ui_text_entry_line \
             .UITextEntryLine(
-            relative_rect=pg.Rect((300, 510), (390, 42)),
+            relative_rect=pg.Rect((320, 510), (390, 42)),
             manager=self.manager,
             visible=False,
             )
@@ -349,7 +349,7 @@ class UIMainMenu:
             ALLOWED_CHARS_ALPHANUM_SPACE,
             )
         self.items['save_app_ok_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((410, 568), button_size),
+            relative_rect=pg.Rect((420, 568), (190, 40)),
             text="Save Current Tier List",
             manager=self.manager,
             command=save_app_directory_action,
@@ -358,14 +358,14 @@ class UIMainMenu:
 
         # Components for: More Actions
         self.items['restore_backup_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((300, 560), (368, 40)),
+            relative_rect=pg.Rect((310, 560), (354, 40)),
             text="Restore Last Backup Data",
             manager=self.manager,
             command=restore_backup_confirmation,
             visible=False,
             )
         self.items['reset_thumbnails_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((300, 610), (368, 40)),
+            relative_rect=pg.Rect((310, 610), (354, 40)),
             text="Reset Thumbnails",
             manager=self.manager,
             command=reset_thumbnails_confirmation,

@@ -55,7 +55,7 @@ class Level:
         self.tier_archive = None
         self.content_tier_archive = None
         self.frame_image_names = {}
-        self.frame_image_names_lowercase = {}
+        self.frame_image_names_lower = {}
         self.tiers_names = {}
         self.pg_keyboard_to_tiers_map = {}
 
@@ -155,6 +155,7 @@ class Level:
             f"Set only one tier in the screen: {tier.name}")
 
         app.selected_im_content = tier.content_tier
+        app.set_key_repeat_according_tier_mode()
 
         self.set_no_tiers_in_group()
         self.tiers.add([tier])
@@ -179,6 +180,7 @@ class Level:
         app.images_pool.is_full_canvas = True
 
         app.selected_im_content = app.images_pool
+        app.set_key_repeat_according_tier_mode()
 
         self.set_no_tiers_in_group()
         self.images_pools.add(self.images_pools_all)
@@ -208,6 +210,7 @@ class Level:
         self.frame_images.add(self.frame_images_all)
         self.images_pools.add(self.images_pools_all)
 
+        app.set_key_repeat_according_tier_mode()
         app.selected_im_content = None
         app.sel_im_content_page = 0
         app.images_pool.is_full_canvas = False
@@ -362,8 +365,7 @@ class Level:
                 self.frame_images.add(actor)
                 self.frame_images_all.add(actor)
                 self.frame_image_names[actor.name] = actor
-                self.frame_image_names_lowercase[
-                    actor.im_name_short_lowercase] = actor
+                self.frame_image_names_lower[actor.im_name_short_lower] = actor
 
                 if actor.tier and actor.tier.name == TIER_ARCHIVED_NAME:
                     actor.kill()

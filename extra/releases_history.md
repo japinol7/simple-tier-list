@@ -14,6 +14,11 @@
 * **Move All Images from a Tier to the Pool:** Add a menu option to move all frame images from a tier to the pool. Also, add a menu option to move all frame images from all tiers to the pool.
 * **Move All Images from the Archive to the Pool:** Add a menu option to move all frame images from the archive to the pool. This action will unhide all the hidden images.
 * Add menu options to move all frame images from all tiers, a tier, the pool or the archive to a tier, the pool or the archive.
+* **Improve Image Filtering with Start/End Text Matching:**
+  * Allow prefixing a search term with `^^` to match filenames that start with the specified text.
+  * Allow appending `$$` to a search term to match filenames that end with the specified text.
+* **Improve Image Scrolling in Isolated Tier/Poll mode:**
+  * When an isolated tier or the Pool contains more images than fit on screen, navigate its rows with the mouse wheel or keyboard. The mouse wheel and `Up` / `Down` move one row at a time; `Page Up` / `Page Down` move six rows at a time; `Home` and `End` jump to the beginning and end.
 
 <br>
 

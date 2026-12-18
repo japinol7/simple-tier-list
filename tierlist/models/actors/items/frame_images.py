@@ -37,7 +37,7 @@ class FrameImage(ActorItem):
         self.category_type = ActorCategoryType.FRAME_IMAGE
         self.num = FrameImage.next_num
         self.im_name_short = name[:IM_SELECTED_NAME_SHORT_MAX_LEN]
-        self.im_name_short_lowercase = self.im_name_short.lower()
+        self.im_name_short_lower = '^^' + self.im_name_short.lower() + '$$'
         self.file_mid_prefix = '01'
         self.type = ActorType.FRAME_IMAGE
         self.transparency_alpha = True

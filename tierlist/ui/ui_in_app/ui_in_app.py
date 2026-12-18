@@ -91,10 +91,10 @@ class UIInApp:
         self.items['move_pool_items_to_tier_button'].hide()
         self.items['move_tier_items_to_pool_button'].hide()
         self.items['move_images_placeholder_button'].hide()
+
         self.items['frame_image_selection_list'].hide()
         self.items['text_entry_line'].hide()
         self.items['frame_image_count_text_box'].hide()
-
         self.items['filter_on_tiers_checkbox'].hide()
         self.items['filter_only_archive_checkbox'].hide()
         self.items['get_frame_image_button'].hide()
@@ -278,23 +278,23 @@ class UIInApp:
 
         def get_frame_images_from_pool_filtered(filter_):
             return sorted(
-                x.im_name_short_lowercase
+                x.im_name_short_lower[2:-2]
                 for x in self.app.images_pool.content_images
-                if not filter_ or filter_ in x.im_name_short_lowercase
+                if not filter_ or filter_ in x.im_name_short_lower
                 )
 
         def get_frame_images_from_tiers_filtered(filter_):
             return sorted(
-                x.im_name_short_lowercase + ' --> ' + x.tier.name
+                x.im_name_short_lower[2:-2] + ' --> ' + x.tier.name
                 for x in self.app.level.frame_images
-                if x.tier and (not filter_ or filter_ in x.im_name_short_lowercase)
+                if x.tier and (not filter_ or filter_ in x.im_name_short_lower)
                 )
 
         def get_frame_images_from_archive_filtered(filter_):
             return sorted(
-                x.im_name_short_lowercase + ' --> ' + x.tier.name[0]
+                x.im_name_short_lower[2:-2] + ' --> ' + x.tier.name[0]
                 for x in self.app.level.content_tier_archive.content_images
-                if x.tier and (not filter_ or filter_ in x.im_name_short_lowercase)
+                if x.tier and (not filter_ or filter_ in x.im_name_short_lower)
                 )
 
         def get_frame_images_filtered():
@@ -470,9 +470,10 @@ class UIInApp:
 
             if item_cb_on_tiers.get_state() or item_cb_archive.get_state():
                 im_name = im_name[:-IM_NAME_IN_LIST_SUFFIX_LEN]
+            im_name = '^^' + im_name + '$$'
 
             self.app.restore_selected_image_last_tier_if_needed()
-            frame_im = self.app.level.frame_image_names_lowercase[im_name]
+            frame_im = self.app.level.frame_image_names_lower[im_name]
 
             if frame_im.tier and frame_im.tier.name == TIER_ARCHIVED_NAME:
                 self.app.level.unhide_image(frame_im, self.app)

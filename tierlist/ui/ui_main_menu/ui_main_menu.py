@@ -100,6 +100,8 @@ class UIMainMenu:
             self.items['error_message_window'].hide()
         if self.items.get('delete_saved_app_confirm_dialog'):
             self.items['delete_saved_app_confirm_dialog'].hide()
+        if self.items.get('restore_backup_confirm_dialog'):
+            self.items['restore_backup_confirm_dialog'].hide()
         if self.items.get('reset_thumbnails_confirm_dialog'):
             self.items['reset_thumbnails_confirm_dialog'].hide()
 

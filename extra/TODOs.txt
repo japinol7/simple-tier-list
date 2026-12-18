@@ -7,6 +7,14 @@
 #### To Do or Not To Do
 * Add action to export all the tiers (S-E) with all their images as an image.
   * Make optional to export the Pool. Or export the pool to another image.
+* Maybe: Replace current auto quick save that saves on a fixed loop
+  regardless of activity, to:
+  * Debounced Auto-Save, that resets a short timer each 3 secs. on every edit
+    and saves once the user pauses.
+    We could use pygame.time.set_timer() for this.
+    Every time the user drops an item, adds an image, etc., we could reset a 3-sec
+    custom event timer.
+    Once they pause for 3 secs, pygame fires the event once, and we then save.
 * Maybe: Add keys to add selected image to the end or start of a tier.
   * Keys for append: shift + s, a, b, c, d, e, z (pool)
   * Keys for insert at start: alt + s, a, b, c, d, e, z (pool)

@@ -43,6 +43,9 @@ MIN_TICKS_ALLOWED_TO_PAUSE = 300
 # 60000 * x means x minutes between quick saves
 TICKS_AUTO_QUICK_SAVE = 60000 * 3
 
+PAGE_IMAGES_PER_ROW = 12
+PAGE_VISIBLE_ROWS = 7
+
 LOG_START_APP_MSG = f"Start app {APP_TECH_NAME} version: {version.get_version()}"
 LOG_END_APP_MSG = f"End app {APP_TECH_NAME}"
 

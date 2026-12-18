@@ -26,6 +26,7 @@ from tierlist.handle_sprite_selector import (
     handle_sprite_selector,
     handle_zoom_selected_sprite,
     )
+from tierlist.navigate_isolated_content import navigate_isolated_content
 from tierlist.persistence.persistence_settings import (
     PERSISTENCE_PATH_DEFAULT,
     PersistenceSettings,
@@ -252,11 +253,19 @@ class App:
         self.zoom_image = ZoomImage(
             0, -1000, self, num=1, name='zoom_image')
 
+    def set_key_repeat_according_tier_mode(self):
+        if self.selected_im_content:
+            pg.key.set_repeat(400, 80)
+            return
+
+        pg.key.set_repeat(0)
+
     def update_screen(self):
         # Handle app screens
         if self.is_paused or self.is_full_screen_switch:
             self.screen_pause.start_up(
                 is_full_screen_switch=self.is_full_screen_switch)
+            self.set_key_repeat_according_tier_mode()
         elif self.is_help_screen:
             self.screen_help.start_up()
         elif self.is_exit_curr_app_confirm:
@@ -324,10 +333,6 @@ class App:
                         if not self.is_exit_curr_app_confirm \
                                 and self.can_user_leave_app:
                             self.is_help_screen = not self.is_help_screen
-                    elif event.key in (pg.K_KP_ENTER, pg.K_RETURN):
-                        if pg.key.get_mods() & pg.KMOD_LALT \
-                                and self.can_user_leave_app and is_min_ticks_allowed_to_pause:
-                            self.is_full_screen_switch = True
                     elif event.key == pg.K_LESS:
                         if pg.key.get_mods() & pg.KMOD_LCTRL and self.zoom_image:
                             self.zoom_image.fixed_position = None
@@ -340,7 +345,19 @@ class App:
                             self.zoom_image.fixed_position = None
                         elif self.zoom_image:
                             self.zoom_image.fixed_position = '>'
-                    elif not pg.key.get_mods() & pg.KMOD_LCTRL and event.key == pg.K_z:
+                    elif self.selected_im_content and event.key in (
+                            pg.K_UP, pg.K_DOWN, pg.K_PAGEDOWN,
+                            pg.K_PAGEUP, pg.K_HOME, pg.K_END):
+                        navigate_isolated_content(self, event.key)
+                        self.selected_im_content.calculate_content_images_position()
+                    elif event.key in (pg.K_KP_ENTER, pg.K_RETURN):
+                        if pg.key.get_mods() & pg.KMOD_LALT \
+                                and self.can_user_leave_app and is_min_ticks_allowed_to_pause:
+                            self.is_full_screen_switch = True
+
+                # KEYUP
+                elif event.type == pg.KEYUP:
+                    if not pg.key.get_mods() & pg.KMOD_LCTRL and event.key == pg.K_z:
                         if is_min_ticks_allowed_to_pause:
                             if self.selected_im_content:
                                 self.level.reset_tiers_and_pool_in_screen()
@@ -354,18 +371,6 @@ class App:
                             else:
                                 self.level.set_only_one_tier_in_screen(
                                     self.level.pg_keyboard_to_tiers_map[event.key])
-                    elif event.key == pg.K_PAGEDOWN and self.selected_im_content:
-                        self.sel_im_content_page += 1
-                        self.selected_im_content.calculate_content_images_position()
-                    elif event.key == pg.K_PAGEUP and self.selected_im_content:
-                        self.sel_im_content_page -= 1
-                        self.selected_im_content.calculate_content_images_position()
-                    elif event.key == pg.K_HOME and self.selected_im_content:
-                        self.sel_im_content_page = 0
-                        self.selected_im_content.calculate_content_images_position()
-                    elif event.key == pg.K_END and self.selected_im_content:
-                        self.sel_im_content_page = 450  # Pages should never be this high
-                        self.selected_im_content.calculate_content_images_position()
 
                 # MOUSEBUTTONDOWN
                 elif event.type == pg.MOUSEBUTTONDOWN:
@@ -380,6 +385,12 @@ class App:
                         if not self.selected_image:
                             handle_sprite_selector(self, mouse_r_btn=True)
                         handle_zoom_selected_sprite(self)
+
+                # MOUSEWHEEL
+                elif event.type == pg.MOUSEWHEEL:
+                    if self.selected_im_content and event.y != 0:
+                        navigate_isolated_content(self, rows=-event.y)
+                        self.selected_im_content.calculate_content_images_position()
 
                 self.mouse_pos = pg.mouse.get_pos()
 

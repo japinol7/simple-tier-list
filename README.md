@@ -26,19 +26,22 @@ A simple tier list manager implemented in Python.
 
 ## Key Features
 
-* **SABCDE + X + Pool System:** Rank items across six standard tiers, stage unranked items in the bottom **Pool**, or hide items in archive layer **X** without deleting them.
-* **Built-in Search & Filtering:** Search your pool, active tiers, or hidden archive by filename with instant filtering and one-click selection.
-* **Tier and Pool Isolation & Scrolling:** Right-click any tier header to isolate it on screen and scroll through large collections (84+ items per tier). Right-click in a free space of the Pool to isolate it.
-  * The following keyboard shortcuts also toggle tier/pool isolation: s, a, b, c, d, e, z (pool).
-* **Quick Image Inspection:** Right-click any item to zoom in, with shortcuts to dock the preview left, right, or floating at your cursor.
-* **Self-Contained Project Saves:** Export full tier lists (including images and thumbnails) into named directories, or use Quick Save while working.
-* **Periodic Auto Quick-Save:** Automatically write main data files such as`items_not_initial.json` in the background every 3 minutes during active sessions.
-  * Note that returning to the main menu also triggers a quick save (and a quick backup).
-* **Quick Backup:** Quick saves trigger automatic quick backups of main data files inside the directory `save_data/save_data/backup/` before performing the quick save.
-  * You can restore the last backup using the menu action: `Main Menu -> Actions, more actions -> Restore Last Backup Data`.
-* **Reset Thumbnails:** You can clear cached thumbnails saved in `save_data/save_data/images/thumbnails/` for the active working tier list so corrupted cached thumbnails regenerate cleanly on next session start.
+* **SABCDE + X + Pool System:** Rank items across six standard tiers, keep unranked items in the bottom **Pool**, or move items to the archive layer **X** to hide them without deleting them.
+* **Built-in Search & Filtering:** Search your Pool, active tiers, or hidden archive by filename, with instant filtering and one-click selection.
+  * Prefix a search term with `^^` to match filenames that start with the specified text.
+  * Append `$$` to a search term to match filenames that end with the specified text.
+* **Tier and Pool Isolation & Scrolling:** Isolate individual tiers on screen by right-clicking their headers, making it easier to navigate large collections (84+ items per tier). You can also isolate the Pool by right-clicking an empty area within it.
+  * Use the following keyboard shortcuts to toggle isolation: `s`, `a`, `b`, `c`, `d`, `e` (tiers) and `z` (Pool).
+  * When an isolated tier or the Pool contains more images than fit on screen, navigate its rows with the mouse wheel or keyboard. The mouse wheel and `Up` / `Down` move one row at a time; `Page Up` / `Page Down` move six rows at a time; `Home` and `End` jump to the beginning and end.
+* **Quick Image Inspection:** Right-click any item to zoom in and inspect it. Use keyboard shortcuts to dock the preview on the left or right, or display it as a floating window at your cursor.
+* **Self-Contained Project Saves:** Export complete tier lists, including images and thumbnails, into named directories. You can also save your progress at any time using Quick Save.
+* **Periodic Auto Quick-Save:** Automatically save main data files (such as `items_not_initial.json`) in the background every 3 minutes during active sessions.
+  * Auto Quick-Saves are temporarily paused while the menu overlay or help screen is open. If a save becomes due during this time, it will be triggered as soon as they are closed. 
+  * Returning to the Main Menu also triggers a Quick Save and a backup.
+* **Automatic Quick Backups:** Before each Quick Save, automatically back up the main data files to `save_data/save_data/backup/`.
+  * Restore the most recent backup using `Main Menu -> Actions, more actions -> Restore Last Backup Data`.
+* **Reset Thumbnails:** Clear cached thumbnails for the active tier list from `save_data/save_data/images/thumbnails/`. This forces corrupted or outdated thumbnails to be regenerated when the next session starts.
   * Menu action: `Main Menu -> Actions, more actions -> Reset Thumbnails`.
-
 ---
 
 ## Screenshots
@@ -125,6 +128,7 @@ When importing images from `upload_images/`, the application scans top-level fil
 * **Left-click on tier header:** Append the selected image to the end of that tier.
 * **Right-click on tier header:** Isolate this tier on the screen (other tiers and the pool will be hidden). When the isolated tier has more images that can fit the screen, you can scroll through rows using `Page Up`, `Page Down`, `Home`, and `End`.
 * **Left-click on pool:** Append the selected image to the end of the pool.
+* **Mouse wheel:** When an isolated tier or the Pool contains more images than fit on screen, navigate its rows with the mouse wheel.
 
 > **Note:** Similar mouse actions apply to both tier contents and the pool.
 
@@ -140,6 +144,16 @@ When importing images from `upload_images/`, the application scans top-level fil
 | `>` | Set the zoomed image position to the right side of the screen (default) |
 | `<` | Set the zoomed image position to the left side of the screen |
 | `Ctrl + <` | Set the zoomed image to float at the cursor position |
+
+### Keyboard Controls — Tier Isolation Mode Only
+
+Available on the Tier List screen when an isolated tier or Pool contains 84 or more images. These controls are not available in the menu.
+
+| Key | Action |
+| :--- | :--- |
+| `Up` / `Down` | Scroll an isolated tier or Pool up / down by one row |
+| `Page Up` / `Page Down` | Scroll an isolated tier or Pool up / down by six rows |
+| `Home` / `End` | Jump to the beginning / end of an isolated tier or Pool |
 
 ### Keyboard Keys (Inside the Tier List Menu)
 

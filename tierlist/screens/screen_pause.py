@@ -72,7 +72,8 @@ class ScreenPause(ScreenBase):
                         self.ui_in_app.tiers_action_func()
                 elif event.key == pg.K_a and pg.key.get_mods() & pg.KMOD_LCTRL:
                     if not self.ui_in_app.items['shuffle_pool_images_button'].visible \
-                            and not self.ui_in_app.items['filter_on_tiers_checkbox'].visible:
+                            and not self.ui_in_app.items['text_entry_line'].visible \
+                            and not self.ui_in_app.items['text_entry_line_filename'].visible:
                         self.ui_in_app.more_actions_action_func()
 
             # KEYUP

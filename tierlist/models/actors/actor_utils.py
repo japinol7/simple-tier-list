@@ -3,6 +3,11 @@ __author__ = 'Joan A. Pinol  (japinol)'
 
 import os
 
+from tierlist.config.constants import (
+    PAGE_IMAGES_PER_ROW,
+    PAGE_VISIBLE_ROWS,
+    )
+
 from tierlist.persistence.persistence_settings import (
     PERSISTENCE_PATH_IMAGES,
     PERSISTENCE_PATH_THUMBNAILS,
@@ -36,36 +41,47 @@ def draw_content_head_name(content_head):
 def calculate_content_images_position(content_sprite, app):
     cs = content_sprite
 
-    # Calculate positions for the 'full screen' content state
+    # Calculate positions for the isolated content state
     if app.selected_im_content:
         pos_x, pos_y = 192, 45
+        total_images = len(cs.content_images)
 
-        if app.sel_im_content_page < 0:
-            app.sel_im_content_page = 0
+        # Grid configuration
+        visible_images = PAGE_IMAGES_PER_ROW * PAGE_VISIBLE_ROWS
 
-        # Calculate pagination offset
-        if len(cs.content_images) <= 84:
-            offset = 0
-        else:
-            max_page = len(cs.content_images) // 12
-            if app.sel_im_content_page > max_page:
-                app.sel_im_content_page = max_page
-            offset = app.sel_im_content_page * 12
+        # Calculate maximum starting row
+        max_row = max(
+            0,
+            (total_images - visible_images + PAGE_IMAGES_PER_ROW - 1)
+            // PAGE_IMAGES_PER_ROW)
 
+        # Clamp current starting row
+        app.sel_im_content_page = max(
+            0,
+            min(app.sel_im_content_page, max_row))
+
+        # Convert starting row into image offset
+        offset = app.sel_im_content_page * PAGE_IMAGES_PER_ROW
+
+        # Position visible images
         for i, sprite in enumerate(cs.content_images):
-            if i < offset:
+            visible_index = i - offset
+
+            # Hide images outside the visible area
+            if visible_index < 0 or visible_index >= visible_images:
                 sprite.rect.x = -500
                 sprite.rect.y = -500
                 continue
 
-            sprite.rect.x = pos_x
-            sprite.rect.y = pos_y
-            if (i + 1) % 12 == 0:
-                pos_x = 192
-                pos_y += 194
-                continue
+            # Calculate row and column
+            row = visible_index // PAGE_IMAGES_PER_ROW
+            col = visible_index % PAGE_IMAGES_PER_ROW
 
-            pos_x += sprite.rect.w + 18
+            sprite.rect.x = pos_x
+            sprite.rect.y = pos_y + row * 194
+
+            # Calculate horizontal position
+            sprite.rect.x += col * (sprite.rect.w + 18)
 
         return
 
@@ -141,4 +157,4 @@ def delete_selected_frame_image(app):
     # Remove sprite from actor and level caches
     del Actor.sprite_images[frame_im.sprite_images_key]
     del app.level.frame_image_names[frame_im.name]
-    del app.level.frame_image_names_lowercase[frame_im.im_name_short_lowercase]
+    del app.level.frame_image_names_lower[frame_im.im_name_short_lower]

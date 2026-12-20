@@ -17,6 +17,10 @@ class ScreenExitCurrentApp(ScreenBase):
     def _draw(self):
         super()._draw()
         self.app.screen.blit(Resource.images['bg_blue_t1'], (0, 0))
+        self.app.screen.blit(
+            Resource.images['help_key'],
+            (Settings.help_key_pos[0], Settings.help_key_pos[1]))
+
         self.app.screen.blit(*Resource.txt_surfaces['exit_current_app_confirm'])
         self.app.screen.blit(*Resource.txt_surfaces['press_intro_to_continue_center'])
 

@@ -43,7 +43,6 @@ class Settings:
     score_pos_label = None
     score_pos_x = None
     score_pos_score1 = None
-    score_pos_level = None
     help_key_size = None
     help_key_pos_factor = None
 
@@ -66,20 +65,19 @@ class Settings:
         cls.zoom_image_on_left = None
         cls.font_size1 = None
         cls.font_spc_btn_chars1 = None
-        # scores tuple with label and value x positions
         cls.help_key_pos = 2390, 4
-        cls.help_key_size = utils.Size(w=118, h=26)
-        cls.score_pos_score1 = [230, 332]
-        cls.score_pos_level = [1100, 1175]
+        cls.help_key_size = utils.Size(w=130, h=29)
+        # scores tuple with label and value x positions
+        cls.score_pos_score1 = 230, 332
         cls.score_pos_label = 15, 70
         cls.score_pos_x = 230
 
     @classmethod
-    def calculate_settings(cls, full_screen=None):
+    def calculate_settings(cls, is_full_screen):
         cls.clean()
 
         # Set full screen or windowed screen
-        cls.is_full_screen = True if full_screen else False
+        cls.is_full_screen = True if is_full_screen else False
 
         # Set positions for images and text
         cls.screen_bar_near_top = 6

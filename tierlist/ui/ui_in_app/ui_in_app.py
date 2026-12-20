@@ -276,52 +276,52 @@ class UIInApp:
             self.items['move_tier_items_to_pool_button'].show()
             self.items['move_images_placeholder_button'].show()
 
-        def get_frame_images_from_pool_filtered(filter_):
+        def get_frame_im_names_from_pool_filtered(filter_):
             return sorted(
                 x.im_name_short_lower[2:-2]
                 for x in self.app.images_pool.content_images
                 if not filter_ or filter_ in x.im_name_short_lower
                 )
 
-        def get_frame_images_from_tiers_filtered(filter_):
+        def get_frame_im_names_from_tiers_filtered(filter_):
             return sorted(
                 x.im_name_short_lower[2:-2] + ' --> ' + x.tier.name
                 for x in self.app.level.frame_images
                 if x.tier and (not filter_ or filter_ in x.im_name_short_lower)
                 )
 
-        def get_frame_images_from_archive_filtered(filter_):
+        def get_frame_im_names_from_archive_filtered(filter_):
             return sorted(
                 x.im_name_short_lower[2:-2] + ' --> ' + x.tier.name[0]
                 for x in self.app.level.content_tier_archive.content_images
                 if x.tier and (not filter_ or filter_ in x.im_name_short_lower)
                 )
 
-        def get_frame_images_filtered():
+        def get_frame_im_names_filtered():
             text_filter = self.items['text_entry_line'].get_text().strip().lower()
 
             if self.items['filter_only_archive_checkbox'].get_state():
                 filter_component_name = 'archive'
-                frame_images = get_frame_images_from_archive_filtered(text_filter)
+                image_names = get_frame_im_names_from_archive_filtered(text_filter)
             elif self.items['filter_on_tiers_checkbox'].get_state():
                 filter_component_name = 'tiers'
-                frame_images = get_frame_images_from_tiers_filtered(text_filter)
+                image_names = get_frame_im_names_from_tiers_filtered(text_filter)
             else:
                 filter_component_name = 'pool'
-                frame_images = get_frame_images_from_pool_filtered(text_filter)
+                image_names = get_frame_im_names_from_pool_filtered(text_filter)
 
             self.items['frame_image_count_text_box'].set_text(
                 f"Images in {filter_component_name:5}:  "
-                f"{len(frame_images)}".center(24))
+                f"{len(image_names)}".center(24))
 
-            return frame_images
+            return image_names
 
         def frame_images_action():
             self.hide_additional_app_items()
 
-            frame_images = get_frame_images_filtered()
+            frame_im_names = get_frame_im_names_filtered()
 
-            self.items['frame_image_selection_list'].set_item_list(frame_images)
+            self.items['frame_image_selection_list'].set_item_list(frame_im_names)
             self.items['frame_image_selection_list'].show()
             self.items['frame_image_count_text_box'].show()
             self.items['filter_on_tiers_checkbox'].show()
@@ -450,8 +450,8 @@ class UIInApp:
                 return
 
             # Recalculate filter
-            frame_images = get_frame_images_filtered()
-            self.items['frame_image_selection_list'].set_item_list(frame_images)
+            frame_im_names = get_frame_im_names_filtered()
+            self.items['frame_image_selection_list'].set_item_list(frame_im_names)
 
             # Update fields used to check whether is necessary to recalculate filter
             self.frame_images_filter_text = item_text.get_text()
@@ -665,45 +665,45 @@ class UIInApp:
         # Components for: Frame image selection list
         self.items['frame_image_selection_list'] = (pgui.elements.ui_selection_list.
                 UISelectionList(
-            relative_rect=pg.Rect((206, 454), (850, 275)),
+            relative_rect=pg.Rect((206, 454), (904, 275)),
             manager=self.manager,
             item_list=[],
             visible=False,
             ))
         self.items['text_entry_line'] = (pgui.elements.ui_text_entry_line.
                 UITextEntryLine(
-            relative_rect=pg.Rect((1068, 503), (440, 42)),
+            relative_rect=pg.Rect((1122, 503), (440, 42)),
             manager=self.manager,
             visible=False,
             ))
         self.items['frame_image_count_text_box'] = pgui.elements.UITextBox(
-            relative_rect=pg.Rect((1068, 461), (200, 42)),
+            relative_rect=pg.Rect((1122, 461), (200, 42)),
             html_text="Images count:",
             manager=self.manager,
             plain_text_display_only=True,
             visible=False,
             )
         self.items['filter_on_tiers_checkbox'] = pgui.elements.UICheckBox(
-            relative_rect=pg.Rect((1070, 547), (68, 40)),
+            relative_rect=pg.Rect((1124, 547), (68, 40)),
             text="Filter on tiers",
             manager=self.manager,
             visible=False,
             )
         self.items['filter_only_archive_checkbox'] = pgui.elements.UICheckBox(
-            relative_rect=pg.Rect((1070, 590), (68, 40)),
+            relative_rect=pg.Rect((1124, 590), (68, 40)),
             text="Filter only archive",
             manager=self.manager,
             visible=False,
             )
         self.items['filter_frame_image_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((1070, 633), (194, 40)),
+            relative_rect=pg.Rect((1124, 633), (194, 40)),
             text="Apply Filter",
             manager=self.manager,
             command=filter_frame_image_action,
             visible=False,
             )
         self.items['get_frame_image_button'] = pgui.elements.UIButton(
-            relative_rect=pg.Rect((1070, 676), (194, 40)),
+            relative_rect=pg.Rect((1124, 676), (194, 40)),
             text="Get Selected",
             manager=self.manager,
             command=get_frame_image_action,

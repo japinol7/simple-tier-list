@@ -57,9 +57,11 @@ class App:
     new_app = False
     is_load_last_app_failed = False
 
-    def __init__(self, is_debug=None, is_full_screen=False,
-                 no_log_datetime=None, stdout_log=None,
-                 is_no_display_scaled=None):
+    def __init__(
+            self, is_debug=None, is_full_screen=False,
+            no_log_datetime=None, stdout_log=None,
+            is_no_display_scaled=None,
+        ):
         self.name = "Simple Tier List"
         self.name_short = "Simple Tier List"
         self.start_time = None
@@ -114,8 +116,8 @@ class App:
 
         if App.is_first_app:
             self._first_app_setup(
-                no_log_datetime, stdout_log, is_full_screen,
-                is_no_display_scaled)
+                no_log_datetime, stdout_log,
+                is_full_screen, is_no_display_scaled)
         else:
             self.user = User.users[0]
             self.user.reset_stats()
@@ -129,7 +131,7 @@ class App:
 
     def _first_app_setup(
             self, no_log_datetime, stdout_log,
-            is_full_screen, is_no_display_scaled=None
+            is_full_screen, is_no_display_scaled,
         ):
         App.no_log_datetime = no_log_datetime
         App.stdout_log = stdout_log
@@ -138,7 +140,7 @@ class App:
         pg_display_info = pg.display.Info()
         Settings.display_start_width = pg_display_info.current_w
         Settings.display_start_height = pg_display_info.current_h
-        Settings.calculate_settings(full_screen=is_full_screen)
+        Settings.calculate_settings(is_full_screen)
 
         # Set screen to the settings configuration
         App.size = Settings.screen_width, Settings.screen_height

@@ -8,7 +8,8 @@ import pygame as pg
 from tierlist.config.constants import (
     BM_FRAME_IMAGES_FOLDER,
     BM_FRAME_IMAGE_NOT_AVAILABLE_FILE,
-    IM_SELECTED_NAME_SHORT_MAX_LEN,
+    IM_SEL_NAME_SHORT_MAX_LEN,
+    IM_NAME_SHORT_LOWER_MAX_LEN,
     IM_SIZE,
     )
 from tierlist.persistence.persistence_settings import (
@@ -36,8 +37,9 @@ class FrameImage(ActorItem):
         self.images_sprite_no = 1
         self.category_type = ActorCategoryType.FRAME_IMAGE
         self.num = FrameImage.next_num
-        self.im_name_short = name[:IM_SELECTED_NAME_SHORT_MAX_LEN]
-        self.im_name_short_lower = '^^' + self.im_name_short.lower() + '$$'
+        self.im_name_short = name[:IM_SEL_NAME_SHORT_MAX_LEN]
+        self.im_name_short_lower = \
+            '^^' + name[:IM_NAME_SHORT_LOWER_MAX_LEN].lower() + '$$'
         self.file_mid_prefix = '01'
         self.type = ActorType.FRAME_IMAGE
         self.transparency_alpha = True

@@ -131,10 +131,6 @@ class Level:
             if self.app.selected_im_content.is_pool:
                 self.app.selected_im_content.draw_head()
 
-        screen.blit(
-            Resource.images['help_key'],
-            (Settings.help_key_pos[0], Settings.help_key_pos[1]))
-
         self.tiers.draw(screen)
         for sprite in self.tiers:
             sprite.draw_name()

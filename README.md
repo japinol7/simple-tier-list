@@ -52,7 +52,7 @@ A simple tier list manager implemented in Python.
 <img src="screenshots/screenshot2.png" alt="Screenshot 2 - In-app F1 quick help screen" />
 <br /><br />
 
-*Tier list board, unranked items in the bottom pool, and the in-app Find Images filter overlay active.*
+*Tier list board, unranked items in the bottom pool, selected image zoomed on the right, and the in-app Find Images filter overlay active.*
 
 <img src="screenshots/screenshot3.png" alt="Screenshot 3 - Tier list board and pool search overlay menu" />
 <br /><br />
@@ -67,7 +67,7 @@ A simple tier list manager implemented in Python.
 <img src="screenshots/screenshot5.png" alt="Screenshot 5 - Tier list board and pool search overlay menu" />
 <br /><br />
 
-*Tier list board, unranked items in the bottom pool, and the in-app Find Images filter overlay active.*
+*Tier list board, unranked items in the bottom pool, selected image zoomed on the right, and the in-app Find Images filter overlay active.*
 
 <img src="screenshots/screenshot6.png" alt="Screenshot 6 - Tier list board and pool search overlay menu" />
 <br /><br />
@@ -124,6 +124,7 @@ When importing images from `upload_images/`, the application scans top-level fil
 ### Mouse Buttons (Tier List Screen Only — Not in Menu)
 
 * **Left-click on image:** Select the image (if none is selected), or place the selected image at that position.
+  * If the selected image is zoomed, performing a left-click anywhere will retore the selected image to its last position (pool or tier). This is the same action as pressing `r`.
 * **Right-click on image:** Select and zoom the image (if none is selected), or toggle zoom on the currently selected image.
 * **Left-click on tier header:** Append the selected image to the end of that tier.
 * **Right-click on tier header:** Isolate this tier on the screen (other tiers and the pool will be hidden). When the isolated tier has more images that can fit the screen, you can scroll through rows using `Page Up`, `Page Down`, `Home`, and `End`.

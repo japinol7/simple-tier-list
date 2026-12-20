@@ -46,7 +46,6 @@ class ScreenPause(ScreenBase):
                         and pg.key.get_mods() & pg.KMOD_LALT:
                     ui_item = self.ui_in_app.items['filter_on_tiers_checkbox']
                     ui_item.set_state(not ui_item.get_state())
-                    self.ui_in_app.filter_frame_image_action_func()
                 elif event.key == pg.K_f and pg.key.get_mods() & pg.KMOD_LCTRL:
                     if self.ui_in_app.items['filter_on_tiers_checkbox'].visible:
                         self.ui_in_app.filter_frame_image_action_func()
@@ -57,7 +56,6 @@ class ScreenPause(ScreenBase):
                     if self.ui_in_app.items['get_frame_image_button'].visible:
                         ui_item = self.ui_in_app.items['filter_only_archive_checkbox']
                         ui_item.set_state(not ui_item.get_state())
-                        self.ui_in_app.filter_frame_image_action_func()
                 elif event.key == pg.K_g and pg.key.get_mods() & pg.KMOD_LCTRL:
                     if self.ui_in_app.items['get_frame_image_button'].visible:
                         self.ui_in_app.get_frame_image_action_func()
@@ -82,7 +80,7 @@ class ScreenPause(ScreenBase):
                     self.ui_in_app.quick_save_app_action_func()
 
             # Debug input events - KEYDOWN
-            if self.app.is_debug and event.type == pg.KEYDOWN:
+            elif self.app.is_debug and event.type == pg.KEYDOWN:
                 if event.key == pg.K_KP_DIVIDE and pg.key.get_mods() & pg.KMOD_LCTRL \
                         and pg.key.get_mods() & pg.KMOD_LALT:
                     if log.level != logging.DEBUG:
@@ -102,7 +100,14 @@ class ScreenPause(ScreenBase):
 
             # Manage In App UI events
             self.ui_in_app.manager.process_events(event)
-            if event.type == pgui.UI_CONFIRMATION_DIALOG_CONFIRMED:
+
+            if event.type in (pgui.UI_CHECK_BOX_CHECKED, pgui.UI_CHECK_BOX_UNCHECKED):
+                if event.ui_element == self.ui_in_app.items.get(
+                        'filter_on_tiers_checkbox', 'no_key') \
+                        or event.ui_element == self.ui_in_app.items.get(
+                        'filter_only_archive_checkbox', 'no_key'):
+                    self.ui_in_app.filter_frame_image_action_func()
+            elif event.type == pgui.UI_CONFIRMATION_DIALOG_CONFIRMED:
                 if event.ui_element == self.ui_in_app.items.get(
                         'load_images_confirm_dialog', 'no_key'):
                     self.ui_in_app.load_images_run_action()
@@ -156,9 +161,9 @@ class ScreenPause(ScreenBase):
             # Draw rectangle under checkbox components when visible
             if self.ui_in_app.items['filter_on_tiers_checkbox'].visible:
                 self.app.screen.fill(
-                    pg.Color(32, 32, 32), pg.Rect(1070, 547, 194, 40))
+                    pg.Color(32, 32, 32), pg.Rect(1124, 547, 194, 40))
                 self.app.screen.fill(
-                    pg.Color(32, 32, 32), pg.Rect(1070, 590, 194, 40))
+                    pg.Color(32, 32, 32), pg.Rect(1124, 590, 194, 40))
 
             ui_in_app_manager.draw_ui(self.app.screen)
 

@@ -6,7 +6,7 @@ import pygame as pg
 from tierlist.config.constants import (
     PAGE_IMAGES_PER_ROW,
     PAGE_VISIBLE_ROWS,
-)
+    )
 
 
 def navigate_isolated_content(app, key=None, rows=0):

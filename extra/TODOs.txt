@@ -1,7 +1,6 @@
 ## TODOs & Wishlist ##
 
 #### To Do
-* Improve Help Screen and documentation.
 
 
 #### To Do or Not To Do

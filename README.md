@@ -76,6 +76,10 @@ A simple tier list manager implemented in Python.
 
 <img src="screenshots/screenshot7.png" alt="Screenshot 7 - Tier list board and pool search overlay menu" />
 
+*Tier list board, unranked items in the bottom pool, selected image zoomed on the right, and the in-app Find Images filter overlay active.*
+
+<img src="screenshots/screenshot8.png" alt="Screenshot 8 - Tier list board and pool search overlay menu" />
+
 ---
 
 ## Minimal User Guide

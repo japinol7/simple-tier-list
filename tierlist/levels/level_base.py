@@ -349,7 +349,6 @@ class Level:
 
         app.images_pool.calculate_content_images_position()
 
-
     def add_actors(self, actors):
         for actor in actors:
             self.app.is_log_debug and log.debug(

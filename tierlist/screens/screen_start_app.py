@@ -77,6 +77,8 @@ class ScreenStartApp(ScreenBase):
 
             # Manage Main Menu UI events
             self.ui_main_menu.manager.process_events(event)
+
+            # UI events - Confirmation Dialog
             if event.type == pgui.UI_CONFIRMATION_DIALOG_CONFIRMED:
                 if event.ui_element == self.ui_main_menu.items.get(
                         'new_app_confirm_dialog', 'no_key'):

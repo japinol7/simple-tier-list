@@ -1,4 +1,4 @@
-"""Module app_entry_point."""
+"""Module handle_sprite_selector."""
 __author__ = 'Joan A. Pinol  (japinol)'
 
 from tierlist.tools.logger.logger import log

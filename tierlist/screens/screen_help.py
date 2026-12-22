@@ -32,6 +32,8 @@ class ScreenHelp(ScreenBase):
                     self.app.is_exit_app = True
                     self.app.is_exit_curr_app_confirm = True
                     self.done = True
+
+            # KEYDOWN
             elif event.type == pg.KEYDOWN:
                 if event.key in (pg.K_F1, pg.K_KP_ENTER, pg.K_RETURN):
                     self.done = True

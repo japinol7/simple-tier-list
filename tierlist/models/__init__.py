@@ -1,1 +1,1 @@
-"""Package models."""
+"""Package special_effects."""

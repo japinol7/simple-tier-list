@@ -80,7 +80,7 @@ class ScreenPause(ScreenBase):
                     self.ui_in_app.quick_save_app_action_func()
 
             # Debug input events - KEYDOWN
-            elif self.app.is_debug and event.type == pg.KEYDOWN:
+            if self.app.is_debug and event.type == pg.KEYDOWN:
                 if event.key == pg.K_KP_DIVIDE and pg.key.get_mods() & pg.KMOD_LCTRL \
                         and pg.key.get_mods() & pg.KMOD_LALT:
                     if log.level != logging.DEBUG:
@@ -101,12 +101,15 @@ class ScreenPause(ScreenBase):
             # Manage In App UI events
             self.ui_in_app.manager.process_events(event)
 
+            # UI events - Check Box
             if event.type in (pgui.UI_CHECK_BOX_CHECKED, pgui.UI_CHECK_BOX_UNCHECKED):
                 if event.ui_element == self.ui_in_app.items.get(
                         'filter_on_tiers_checkbox', 'no_key') \
                         or event.ui_element == self.ui_in_app.items.get(
                         'filter_only_archive_checkbox', 'no_key'):
                     self.ui_in_app.filter_frame_image_action_func()
+
+            # UI events - Confirmation Dialog
             elif event.type == pgui.UI_CONFIRMATION_DIALOG_CONFIRMED:
                 if event.ui_element == self.ui_in_app.items.get(
                         'load_images_confirm_dialog', 'no_key'):

@@ -120,8 +120,8 @@ class FrameImage(ActorItem):
         self.rect.w, self.rect.h = self.size.w, self.size.h
 
         orig_im.blit(im, (
-                (self.size.w - new_im_size.w) // 2,
-                (self.size.h - new_im_size.h) // 2))
+            (self.size.w - new_im_size.w) // 2,
+            (self.size.h - new_im_size.h) // 2))
 
         # Save thumbnail image
         pg.image.save(orig_im, file_path_thumbnail)
